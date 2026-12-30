@@ -1,0 +1,43 @@
+Oasis.define('V4Rates', `
+<div class="[container-type:inline-size] font-body text-ink bg-white text-[17px] leading-[1.55]">
+<template data-part="V4Header"></template>
+<section class="relative overflow-hidden bg-deep text-white"><img class="absolute inset-0 w-full h-full object-cover [object-position:50%_60%]" src="../assets/img/kiosks.jpg" alt=""><div class="absolute inset-0 [background:linear-gradient(90deg,_rgba(8,36,17,0.96)_0%,_rgba(8,36,17,0.88)_55%,_rgba(8,36,17,0.7)_100%)]" aria-hidden="true"></div><div class="max-w-[1200px] mx-auto my-0 box-border pl-[24px] pr-[24px] relative pt-[80px] pb-[80px] flex flex-wrap justify-between items-end gap-[20px_48px]">
+  <h1 class="font-display m-0 font-semibold [font-size:clamp(38px,_5cqi,_60px)] leading-[1.06] tracking-[-0.03em]">Exchange rates</h1>
+  <p class="m-0 max-w-[480px] text-[#E3F1E6] text-[18px]">Updated 30 Dec 2026, 4:02 AM. These are guide rates. The branch confirms the final rate before you pay.</p>
+</div></section>
+<section class="max-w-[1200px] mx-auto my-0 box-border pl-[24px] pr-[24px] pt-[40px] pb-[104px] flex flex-col gap-[24px]">
+  <div class="flex flex-wrap gap-[16px] items-end justify-between">
+    <div class="flex-[1_1_300px] max-w-[420px]"><label class="block font-semibold mb-[6px]" for="v4q">Find a country or currency</label><input class="w-full box-border h-[52px] [border:1px_solid_#BBD9C2] rounded-[12px] p-[0_16px] font-inherit text-ink" id="v4q" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="India, USD, riyal"></div>
+    <div><span class="block font-semibold mb-[6px]">Show rates as</span><div class="flex gap-[4px] p-[4px] rounded-[12px] bg-brand-soft" role="group" aria-label="Show rates as"><template data-if="u.aed"><button class="flex-[1_1_auto] min-h-[44px] p-[0_11px] border-0 rounded-[8px] font-inherit text-[15px] font-semibold cursor-pointer whitespace-nowrap bg-white text-deep [box-shadow:0_1px_3px_rgba(16,42,24,0.18)]" type="button" aria-pressed="true" onClick="{{u.pickAed}}">For 1 AED</button></template><template data-if="u.unit"><button class="flex-[1_1_auto] min-h-[44px] p-[0_11px] border-0 rounded-[8px] font-inherit text-[15px] font-semibold cursor-pointer whitespace-nowrap bg-transparent text-body" type="button" aria-pressed="false" onClick="{{u.pickAed}}">For 1 AED</button></template><template data-if="u.unit"><button class="flex-[1_1_auto] min-h-[44px] p-[0_11px] border-0 rounded-[8px] font-inherit text-[15px] font-semibold cursor-pointer whitespace-nowrap bg-white text-deep [box-shadow:0_1px_3px_rgba(16,42,24,0.18)]" type="button" aria-pressed="true" onClick="{{u.pickUnit}}">In AED</button></template><template data-if="u.aed"><button class="flex-[1_1_auto] min-h-[44px] p-[0_11px] border-0 rounded-[8px] font-inherit text-[15px] font-semibold cursor-pointer whitespace-nowrap bg-transparent text-body" type="button" aria-pressed="false" onClick="{{u.pickUnit}}">In AED</button></template></div></div>
+  </div>
+  <div class="[overflow-x:auto] [border:1px_solid_#D6E7DA] rounded-[16px]" tabindex="0" role="region" aria-label="Rates table">
+    <div class="min-w-[820px]" role="table">
+      <div class="grid [grid-template-columns:minmax(230px,_1.600fr)_repeat(3,_minmax(120px,_1fr))_120px] gap-[12px] items-center p-[0_20px] min-h-[60px] bg-surface font-semibold text-[16px]" role="row"><span role="columnheader">Country and currency</span><span class="text-right" role="columnheader">Transfer</span><span class="text-right" role="columnheader">You buy cash</span><span class="text-right" role="columnheader">You sell cash</span><span role="columnheader"></span></div>
+      <template data-each="rows" data-as="r">
+        <div class="v4-tr grid [grid-template-columns:minmax(230px,_1.600fr)_repeat(3,_minmax(120px,_1fr))_120px] gap-[12px] items-center p-[0_20px] min-h-[72px] [border-top:1px_solid_#DBEBDF]" role="row"><span class="flex items-center gap-[14px]" role="cell"><img class="flex-none w-[44px] h-[33px] rounded-[4px] object-cover [box-shadow:0_0_0_1px_rgba(16,42,24,0.12)]" src="{{r.flag}}" alt="" width="44" height="33"><span class="flex flex-col leading-[1.35]"><strong class="font-semibold">{{r.country}}</strong><span class="text-[15px] text-muted">{{r.name}}, {{r.code}}</span></span></span><strong class="text-right text-[19px] tabular-nums text-brand" role="cell">{{r.send}}</strong><span class="text-right text-[19px] tabular-nums" role="cell">{{r.buy}}</span><span class="text-right text-[19px] tabular-nums" role="cell">{{r.sell}}</span><span class="text-right" role="cell"><a class="font-semibold min-h-[44px] inline-flex items-center" href="index.html" aria-label="{{r.aria}}">Calculate</a></span></div>
+      </template>
+    </div>
+  </div>
+  <template data-if="none"><p class="m-0 p-[24px] rounded-[16px] bg-surface" role="status">We do not list that currency online. <a class="font-semibold" href="https://wa.me/971504131858">Ask us on WhatsApp</a> and a branch will check it for you.</p></template>
+  <div class="grid [grid-template-columns:repeat(auto-fit,_minmax(260px,_1fr))] gap-[24px_48px] pt-[40px]">
+    <div><h2 class="font-display m-[0_0_6px] font-semibold text-[21px]">Transfer</h2><p class="m-0 text-body">Used when you send money to someone in another country.</p></div>
+    <div><h2 class="font-display m-[0_0_6px] font-semibold text-[21px]">You buy cash</h2><p class="m-0 text-body">Used when you pay dirhams and take foreign notes, for example before a trip.</p></div>
+    <div><h2 class="font-display m-[0_0_6px] font-semibold text-[21px]">You sell cash</h2><p class="m-0 text-body">Used when you bring foreign notes and take dirhams.</p></div>
+  </div>
+</section>
+<template data-part="V4Footer"></template>
+</div>
+`, class Component extends Oasis.Component {
+  constructor(p) { super(p); this.state = { q: '', aed: true }; }
+  renderVals() {
+    // SAMPLE DATA. mid = open.er-api.com, 30 Dec 2026 (1 AED = x). Margins are examples: Oasis sets the real ones in WordPress.
+    const MARGIN = { send: 0.997, buy: 1 / 1.008, sell: 1 / 0.992 };
+    const CUR = [{"cc": "US", "country": "United States", "code": "USD", "name": "US dollar", "mid": 0.272294, "flag": "../assets/flags/us.svg"}, {"cc": "EU", "country": "Euro area", "code": "EUR", "name": "Euro", "mid": 0.255654, "flag": "../assets/flags/eu.svg"}, {"cc": "GB", "country": "United Kingdom", "code": "GBP", "name": "British pound", "mid": 0.213395, "flag": "../assets/flags/gb.svg"}, {"cc": "IN", "country": "India", "code": "INR", "name": "Indian rupee", "mid": 25.495162, "flag": "../assets/flags/in.svg"}, {"cc": "PK", "country": "Pakistan", "code": "PKR", "name": "Pakistani rupee", "mid": 75.284093, "flag": "../assets/flags/pk.svg"}, {"cc": "EG", "country": "Egypt", "code": "EGP", "name": "Egyptian pound", "mid": 14.654857, "flag": "../assets/flags/eg.svg"}, {"cc": "LK", "country": "Sri Lanka", "code": "LKR", "name": "Sri Lankan rupee", "mid": 90.917187, "flag": "../assets/flags/lk.svg"}, {"cc": "YE", "country": "Yemen", "code": "YER", "name": "Yemeni rial", "mid": 64.442863, "flag": "../assets/flags/ye.svg"}, {"cc": "MA", "country": "Morocco", "code": "MAD", "name": "Moroccan dirham", "mid": 2.798426, "flag": "../assets/flags/ma.svg"}, {"cc": "TH", "country": "Thailand", "code": "THB", "name": "Thai baht", "mid": 9.254509, "flag": "../assets/flags/th.svg"}, {"cc": "SA", "country": "Saudi Arabia", "code": "SAR", "name": "Saudi riyal", "mid": 1.021103, "flag": "../assets/flags/sa.svg"}, {"cc": "OM", "country": "Oman", "code": "OMR", "name": "Omani rial", "mid": 0.104696, "flag": "../assets/flags/om.svg"}, {"cc": "QA", "country": "Qatar", "code": "QAR", "name": "Qatari riyal", "mid": 0.99115, "flag": "../assets/flags/qa.svg"}, {"cc": "KW", "country": "Kuwait", "code": "KWD", "name": "Kuwaiti dinar", "mid": 0.085046, "flag": "../assets/flags/kw.svg"}, {"cc": "BH", "country": "Bahrain", "code": "BHD", "name": "Bahraini dinar", "mid": 0.102383, "flag": "../assets/flags/bh.svg"}];
+    const fmt = (v) => v >= 10 ? v.toFixed(2) : v >= 1 ? v.toFixed(4) : String(Number(v.toPrecision(4)));
+    const perAed = (c, mode) => c.mid * MARGIN[mode];
+    const s = this.state, q = s.q.trim().toLowerCase();
+    const show = (c, m) => (s.aed ? fmt(perAed(c, m)) : fmt(1 / perAed(c, m)));
+    const rows = CUR.filter((c) => !q || (c.country + ' ' + c.code + ' ' + c.name).toLowerCase().includes(q)).map((c) => ({ ...c, send: show(c, 'send'), buy: show(c, 'buy'), sell: show(c, 'sell'), aria: 'Calculate with ' + c.name }));
+    return { rows, none: rows.length === 0, q: s.q, onQ: (e) => this.setState({ q: e.target.value }), u: { aed: s.aed, unit: !s.aed, pickAed: () => this.setState({ aed: true }), pickUnit: () => this.setState({ aed: false }) } };
+  }
+});

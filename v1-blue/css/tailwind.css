@@ -1,0 +1,68 @@
+/* Oasis Exchange, Version 1 in blue. Tailwind CSS v4 source: change the colours here and rebuild. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../**/*.html";
+@source "../**/*.js";
+
+@theme {
+  --color-deep: #0B1D46;
+  --color-brand: #2658D6;
+  --color-brand-ink: #224EBB;
+  --color-brand-soft: #E9F0FD;
+  --color-muted: #555A63;
+  --color-line: #D7DDE9;
+  --color-page: #F4F7FB;
+  --color-surface: #E7ECF4;
+  --color-accent: #E3C9A0;
+  --color-ink: #09193E;
+  --color-body: #373B42;
+  --color-on-deep-muted: #B8C2D6;
+  --color-on-deep: #C9D2E5;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  body{margin:0}
+  a{color:#224EBB}
+  a:hover{color:#0B1D46}
+  details summary{list-style:none;cursor:pointer}
+  details summary::-webkit-details-marker{display:none}
+  details[open] .faq-plus{transform:rotate(45deg)}
+  details[open]{border-color:#C9D8F4 !important}
+  input:focus,button:focus-visible,a:focus-visible{outline:3px solid #E3C9A0;outline-offset:2px}
+  @keyframes oxTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .ox-ticker{animation:oxTick 45s linear infinite}
+  @media (prefers-reduced-motion: reduce){.ox-ticker{animation:none}}
+  .ox-row:hover{background:#EEF2F9}
+  button:focus-visible,a:focus-visible{outline:3px solid #E3C9A0;outline-offset:2px}
+  a:focus-visible{outline:3px solid #E3C9A0;outline-offset:2px}
+  input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #E3C9A0;outline-offset:2px}
+  input:focus,a:focus-visible{outline:3px solid #E3C9A0;outline-offset:2px}
+}
+@layer components {
+  .font-inherit { font: inherit; }
+}
+
+/* Phone layout */
+@media (max-width: 640px) {
+  body:not(.v2-mobile) #app h1 { font-size: clamp(34px, 10.4vw, 46px); line-height: 1.08; }
+  body:not(.v2-mobile) #app h2:is([class*="text-[3"], [class*="text-[4"], [class*="text-[5"], [class*="text-[6"]) { font-size: clamp(26px, 7.6vw, 34px); line-height: 1.14; }
+  body:not(.v2-mobile) #app h1, body:not(.v2-mobile) #app h2 { overflow-wrap: break-word; }
+  body:not(.v2-mobile) #app [class*="grid-column:span_2"] { grid-column: auto; }
+  body:not(.v2-mobile) #app [class*="flex-["] { min-width: 0; flex-basis: 100%; }
+  body:not(.v2-mobile) header nav { gap: 10px 12px; padding: 12px 18px; }
+  body:not(.v2-mobile) header nav > div:nth-of-type(1) { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  body:not(.v2-mobile) header nav > div:nth-of-type(1) a { flex: none; }
+  body:not(.v2-mobile) header nav > div:nth-of-type(2) > :is(span, a:last-child) { display: none; }
+}
+.v2-mobile #app > div { width: 100%; max-width: 480px; margin: 0 auto; }
+@media (max-width: 640px) {
+  header > div:first-child > div > div:last-child { display: none; }
+  #app section [class*="min-h-[940px]"] { padding: 40px 18px 300px; gap: 32px; }
+  #app section > img[alt^="Customers"] { height: 420px; object-position: 24% 0; }
+  #app [class*="left-[-40px]"] { left: 12px; bottom: -44px; }
+  #app [class*="p-[56px_48px]"] { padding: 36px 20px; }
+  #app [class*="p-[56px_56px_300px]"] { padding: 32px 22px 250px; }
+  #app [class*="right-[-16px]"] { right: 8px; }
+}

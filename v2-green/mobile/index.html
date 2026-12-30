@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oasis Exchange | Home (mobile)</title>
+<meta name="description" content="Oasis Exchange: money transfer and currency exchange in the UAE. Design preview for client review.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../assets/img/palms.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="m-0 v2-mobile">
+<div id="app"><div class="w-[390px] font-manrope text-ink bg-page relative">
+<header class="font-manrope bg-deep text-white w-full h-[72px] box-border p-[0_16px] flex items-center justify-between [border-bottom:1px_solid_rgba(200,168,102,0.18)]">
+  <a class="inline-flex items-center gap-[10px] no-underline text-white" href="index.html" aria-label="Oasis Exchange home">
+    <span class="w-[40px] h-[40px] rounded-[50%] bg-page grid place-items-center [box-shadow:0_0_0_1px_rgba(200,168,102,0.6)]"><img class="block w-[26px] h-[23px] object-contain" src="../../assets/img/palms.png" alt="" width="26" height="23"></span>
+    <span class="flex flex-col leading-[1]">
+      <span class="font-fraunces text-[19px] font-medium tracking-[0.14em]">OASIS</span>
+      <span class="text-[8px] font-bold tracking-[0.5em] text-accent pt-[4px]">EXCHANGE</span>
+    </span>
+  </a>
+  <div class="flex items-center gap-[8px]">
+    <a class="min-h-[40px] p-[0_14px] rounded-[999px] bg-accent text-deep font-extrabold text-[13px] no-underline inline-flex items-center" href="rates.html">Rates</a>
+    <a class="w-[44px] h-[44px] rounded-[50%] [border:1px_solid_rgba(255,255,255,0.2)] grid place-items-center text-white" href="menu.html" aria-label="Open menu">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h10"></path></svg>
+    </a>
+  </div>
+</header>
+
+<section class="relative overflow-hidden bg-deep text-white">
+  <img class="absolute inset-0 w-full h-full object-cover [object-position:35%_center]" src="../../assets/img/atrium.jpg" alt="">
+  <div class="absolute inset-0 [background:linear-gradient(180deg,_rgba(18,38,27,0.55)_0%,_rgba(18,38,27,0.92)_60%,_#12261B_100%)]" aria-hidden="true"></div>
+  <div class="relative p-[56px_20px_120px] flex flex-col gap-[18px]">
+    <span class="inline-flex items-center gap-[10px] text-[11px] font-extrabold tracking-[0.2em] uppercase text-accent"><span class="w-[28px] h-[1px] bg-accent"></span>Licensed by CBUAE</span>
+    <h1 class="m-0 font-fraunces font-normal text-[46px] leading-[1.02] tracking-[-0.025em]">Your money,<br><span class="italic text-accent-soft">moved with care.</span></h1>
+    <p class="m-0 text-[16px] leading-[1.65] text-on-deep">Transfers and currency exchange with great rates and no hidden fees, at three branches across the UAE.</p>
+  </div>
+</section>
+
+<section class="p-[0_16px] mt-[-88px] relative">
+  <div class="bg-white rounded-[26px] p-[22px] [box-shadow:0_30px_50px_-28px_rgba(18,38,27,0.45)] flex flex-col gap-[16px]">
+    <div class="flex justify-between items-center">
+      <h2 class="m-0 font-fraunces font-medium text-[21px]">Rate calculator</h2>
+      <span class="inline-flex items-center gap-[6px] text-[11px] font-extrabold tracking-[0.1em] uppercase text-label"><span class="w-[6px] h-[6px] rounded-[50%] bg-[#16A34A]"></span>Today</span>
+    </div>
+    <div class="[border-bottom:1px_solid_#DCD3C1] pb-[10px] flex flex-col gap-[4px]">
+      <label class="inline-flex items-center gap-[8px] text-[11px] font-extrabold tracking-[0.14em] uppercase text-muted" for="mamt"><img class="w-[20px] h-[15px] rounded-[3px] object-cover" src="../../assets/flags/ae.svg" alt="" width="20" height="15">You send · AED</label>
+      <input class="border-0 [outline:none] bg-transparent font-fraunces text-[34px] font-medium text-ink p-0 w-full" id="mamt" inputmode="decimal" value="1,000">
+    </div>
+    <div class="m2scroll flex gap-[8px] [overflow-x:auto] m-[0_-22px] p-[0_22px]">
+      
+        
+          <button class="flex-none min-h-[44px] p-[0_16px_0_12px] rounded-[999px] [border:1px_solid_#0B5E2C] bg-brand text-white font-inherit font-extrabold text-[14px] inline-flex items-center gap-[8px]" type="button" aria-pressed="true"><img class="w-[20px] h-[15px] rounded-[3px] object-cover" src="../../assets/flags/in.svg" alt="" width="20" height="15">INR</button>
+        
+        
+      
+        
+        
+          <button class="flex-none min-h-[44px] p-[0_16px_0_12px] rounded-[999px] [border:1px_solid_#DCD3C1] bg-white text-ink font-inherit font-semibold text-[14px] inline-flex items-center gap-[8px]" type="button" aria-pressed="false"><img class="w-[20px] h-[15px] rounded-[3px] object-cover" src="../../assets/flags/pk.svg" alt="" width="20" height="15">PKR</button>
+        
+      
+        
+        
+          <button class="flex-none min-h-[44px] p-[0_16px_0_12px] rounded-[999px] [border:1px_solid_#DCD3C1] bg-white text-ink font-inherit font-semibold text-[14px] inline-flex items-center gap-[8px]" type="button" aria-pressed="false"><img class="w-[20px] h-[15px] rounded-[3px] object-cover" src="../../assets/flags/eg.svg" alt="" width="20" height="15">EGP</button>
+        
+      
+        
+        
+          <button class="flex-none min-h-[44px] p-[0_16px_0_12px] rounded-[999px] [border:1px_solid_#DCD3C1] bg-white text-ink font-inherit font-semibold text-[14px] inline-flex items-center gap-[8px]" type="button" aria-pressed="false"><img class="w-[20px] h-[15px] rounded-[3px] object-cover" src="../../assets/flags/lk.svg" alt="" width="20" height="15">LKR</button>
+        
+      
+        
+        
+          <button class="flex-none min-h-[44px] p-[0_16px_0_12px] rounded-[999px] [border:1px_solid_#DCD3C1] bg-white text-ink font-inherit font-semibold text-[14px] inline-flex items-center gap-[8px]" type="button" aria-pressed="false"><img class="w-[20px] h-[15px] rounded-[3px] object-cover" src="../../assets/flags/ye.svg" alt="" width="20" height="15">YER</button>
+        
+      
+        
+        
+          <button class="flex-none min-h-[44px] p-[0_16px_0_12px] rounded-[999px] [border:1px_solid_#DCD3C1] bg-white text-ink font-inherit font-semibold text-[14px] inline-flex items-center gap-[8px]" type="button" aria-pressed="false"><img class="w-[20px] h-[15px] rounded-[3px] object-cover" src="../../assets/flags/sa.svg" alt="" width="20" height="15">SAR</button>
+        
+      
+    </div>
+    <div class="bg-deep text-white rounded-[18px] p-[16px_18px] flex flex-col gap-[2px]">
+      <span class="text-[13px] text-on-deep-muted">Recipient gets · India</span>
+      <span class="font-fraunces text-[34px] font-medium tracking-[-0.02em]">23,950 <span class="font-manrope text-[14px] font-extrabold text-accent-soft">INR</span></span>
+      <span class="text-[12px] text-on-deep-muted">1 AED = 23.95 INR · indicative</span>
+    </div>
+    <a class="min-h-[52px] rounded-[999px] bg-accent text-deep font-extrabold no-underline flex items-center justify-center" href="branches.html">Complete at a branch</a>
+  </div>
+</section>
+
+<section class="p-[48px_0_0]">
+  <div class="p-[0_20px_16px] flex justify-between items-end">
+    <div class="flex flex-col gap-[4px]"><h2 class="m-0 font-fraunces font-normal text-[28px]">Cash rates today</h2><span class="inline-flex items-center gap-[6px] text-[12px] text-muted"><span class="w-[6px] h-[6px] rounded-[50%] bg-[#16A34A]"></span>30 Dec 2026 · 9:17 PM GST</span></div>
+    <a class="text-[14px] font-extrabold no-underline min-h-[44px] inline-flex items-center" href="rates.html">See all</a>
+  </div>
+  <div class="m2scroll flex gap-[12px] [overflow-x:auto] p-[0_20px] [scroll-snap-type:x_mandatory]">
+    
+      <div class="flex-none w-[150px] [scroll-snap-align:start] bg-white rounded-[20px] p-[16px] flex flex-col gap-[12px]">
+        <div class="flex items-center gap-[8px]">
+          <img class="w-[32px] h-[24px] rounded-[5px] object-cover [box-shadow:0_0_0_1px_#E7E1D5]" src="../../assets/flags/us.svg" alt="" width="32" height="24">
+          <strong class="text-[15px] tracking-[0.04em]">USD</strong>
+        </div>
+        <div class="flex justify-between text-[11px] text-muted">
+          <span class="flex flex-col gap-[2px]">Buy<strong class="font-fraunces text-[17px] font-medium text-ink">3.6550</strong></span>
+          <span class="flex flex-col gap-[2px] text-right">Sell<strong class="font-fraunces text-[17px] font-medium text-ink">3.6800</strong></span>
+        </div>
+      </div>
+    
+      <div class="flex-none w-[150px] [scroll-snap-align:start] bg-white rounded-[20px] p-[16px] flex flex-col gap-[12px]">
+        <div class="flex items-center gap-[8px]">
+          <img class="w-[32px] h-[24px] rounded-[5px] object-cover [box-shadow:0_0_0_1px_#E7E1D5]" src="../../assets/flags/sa.svg" alt="" width="32" height="24">
+          <strong class="text-[15px] tracking-[0.04em]">SAR</strong>
+        </div>
+        <div class="flex justify-between text-[11px] text-muted">
+          <span class="flex flex-col gap-[2px]">Buy<strong class="font-fraunces text-[17px] font-medium text-ink">0.9700</strong></span>
+          <span class="flex flex-col gap-[2px] text-right">Sell<strong class="font-fraunces text-[17px] font-medium text-ink">0.9850</strong></span>
+        </div>
+      </div>
+    
+      <div class="flex-none w-[150px] [scroll-snap-align:start] bg-white rounded-[20px] p-[16px] flex flex-col gap-[12px]">
+        <div class="flex items-center gap-[8px]">
+          <img class="w-[32px] h-[24px] rounded-[5px] object-cover [box-shadow:0_0_0_1px_#E7E1D5]" src="../../assets/flags/in.svg" alt="" width="32" height="24">
+          <strong class="text-[15px] tracking-[0.04em]">INR</strong>
+        </div>
+        <div class="flex justify-between text-[11px] text-muted">
+          <span class="flex flex-col gap-[2px]">Buy<strong class="font-fraunces text-[17px] font-medium text-ink">0.0410</strong></span>
+          <span class="flex flex-col gap-[2px] text-right">Sell<strong class="font-fraunces text-[17px] font-medium text-ink">0.0430</strong></span>
+        </div>
+      </div>
+    
+  </div>
+</section>
+
+<section class="p-[56px_20px_0] flex flex-col gap-[18px]">
+  <span class="inline-flex items-center gap-[10px] text-[11px] font-extrabold tracking-[0.2em] uppercase text-label"><span class="w-[28px] h-[1px] bg-label"></span>About Oasis</span>
+  <h2 class="m-0 font-fraunces font-normal text-[32px] leading-[1.15] tracking-[-0.02em]">A modern exchange house built on <span class="italic text-label">trust</span>, value and simplicity.</h2>
+  <div class="grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] gap-[0] [border-top:1px_solid_#DCD3C1] mt-[6px]">
+    
+      <div class="p-[18px_12px_18px_0] [border-bottom:1px_solid_#DCD3C1] flex flex-col gap-[2px]">
+        <strong class="font-fraunces font-normal text-[40px] leading-[1] text-brand">0</strong>
+        <span class="text-[13px] text-muted">Hidden fees</span>
+      </div>
+    
+      <div class="p-[18px_12px_18px_0] [border-bottom:1px_solid_#DCD3C1] flex flex-col gap-[2px]">
+        <strong class="font-fraunces font-normal text-[40px] leading-[1] text-brand">3</strong>
+        <span class="text-[13px] text-muted">Branches in the UAE</span>
+      </div>
+    
+      <div class="p-[18px_12px_18px_0] [border-bottom:1px_solid_#DCD3C1] flex flex-col gap-[2px]">
+        <strong class="font-fraunces font-normal text-[40px] leading-[1] text-brand">12+</strong>
+        <span class="text-[13px] text-muted">Destinations</span>
+      </div>
+    
+      <div class="p-[18px_12px_18px_0] [border-bottom:1px_solid_#DCD3C1] flex flex-col gap-[2px]">
+        <strong class="font-fraunces font-normal text-[40px] leading-[1] text-brand">7</strong>
+        <span class="text-[13px] text-muted">Days a week</span>
+      </div>
+    
+  </div>
+</section>
+
+<section class="p-[56px_0_0]">
+  <h2 class="m-[0_20px_18px] font-fraunces font-normal text-[32px] tracking-[-0.02em]">Our services</h2>
+  <div class="m2scroll flex gap-[12px] [overflow-x:auto] p-[0_20px] [scroll-snap-type:x_mandatory]">
+    
+      <article class="flex-none w-[290px] h-[380px] [scroll-snap-align:start] relative rounded-[24px] overflow-hidden bg-brand text-white">
+        <img class="absolute inset-0 w-full h-full object-cover" src="../../assets/img/floor.jpg" alt="">
+        <div class="absolute inset-0 [background:linear-gradient(180deg,_rgba(18,38,27,0)_25%,_rgba(18,38,27,0.94)_100%)]" aria-hidden="true"></div>
+        <div class="absolute left-[0] right-[0] bottom-[0] p-[22px] flex flex-col gap-[8px]">
+          <span class="font-fraunces text-accent-soft">I</span>
+          <h3 class="m-0 font-fraunces font-medium text-[24px] leading-[1.15]">Instant money transfers</h3>
+          <p class="m-0 text-[14px] leading-[1.55] text-on-deep">Cash pay-outs worldwide within minutes.</p>
+        </div>
+      </article>
+    
+      <article class="flex-none w-[290px] h-[380px] [scroll-snap-align:start] relative rounded-[24px] overflow-hidden bg-brand text-white">
+        <img class="absolute inset-0 w-full h-full object-cover" src="../../assets/img/reception.jpg" alt="">
+        <div class="absolute inset-0 [background:linear-gradient(180deg,_rgba(18,38,27,0)_25%,_rgba(18,38,27,0.94)_100%)]" aria-hidden="true"></div>
+        <div class="absolute left-[0] right-[0] bottom-[0] p-[22px] flex flex-col gap-[8px]">
+          <span class="font-fraunces text-accent-soft">II</span>
+          <h3 class="m-0 font-fraunces font-medium text-[24px] leading-[1.15]">Outward remittances</h3>
+          <p class="m-0 text-[14px] leading-[1.55] text-on-deep">Through trusted correspondent exchange houses.</p>
+        </div>
+      </article>
+    
+      <article class="flex-none w-[290px] h-[380px] [scroll-snap-align:start] relative rounded-[24px] overflow-hidden bg-brand text-white">
+        <img class="absolute inset-0 w-full h-full object-cover" src="../../assets/img/counter-green.jpg" alt="">
+        <div class="absolute inset-0 [background:linear-gradient(180deg,_rgba(18,38,27,0)_25%,_rgba(18,38,27,0.94)_100%)]" aria-hidden="true"></div>
+        <div class="absolute left-[0] right-[0] bottom-[0] p-[22px] flex flex-col gap-[8px]">
+          <span class="font-fraunces text-accent-soft">III</span>
+          <h3 class="m-0 font-fraunces font-medium text-[24px] leading-[1.15]">Foreign currency exchange</h3>
+          <p class="m-0 text-[14px] leading-[1.55] text-on-deep">Most major currencies at every branch.</p>
+        </div>
+      </article>
+    
+  </div>
+</section>
+
+<section class="bg-deep text-white mt-[56px] p-[52px_20px]">
+  <span class="inline-flex items-center gap-[10px] text-[11px] font-extrabold tracking-[0.2em] uppercase text-accent"><span class="w-[28px] h-[1px] bg-accent"></span>Destinations</span>
+  <h2 class="m-[14px_0_20px] font-fraunces font-normal text-[32px] leading-[1.12]">Where our customers send money</h2>
+  <div class="flex flex-col">
+    
+      <div class="flex items-center gap-[14px] p-[14px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)]">
+        <img class="flex-none w-[32px] h-[24px] rounded-[4px] object-cover [box-shadow:0_0_0_1px_rgba(200,168,102,0.4)]" src="../../assets/flags/in.svg" alt="" width="32" height="24">
+        <span class="flex-[1] text-[16px] font-semibold">India</span>
+        <span class="font-fraunces text-[18px]">23.95</span>
+        <span class="w-[34px] text-[11px] font-extrabold text-on-deep-muted">INR</span>
+      </div>
+    
+      <div class="flex items-center gap-[14px] p-[14px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)]">
+        <img class="flex-none w-[32px] h-[24px] rounded-[4px] object-cover [box-shadow:0_0_0_1px_rgba(200,168,102,0.4)]" src="../../assets/flags/pk.svg" alt="" width="32" height="24">
+        <span class="flex-[1] text-[16px] font-semibold">Pakistan</span>
+        <span class="font-fraunces text-[18px]">76.4</span>
+        <span class="w-[34px] text-[11px] font-extrabold text-on-deep-muted">PKR</span>
+      </div>
+    
+      <div class="flex items-center gap-[14px] p-[14px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)]">
+        <img class="flex-none w-[32px] h-[24px] rounded-[4px] object-cover [box-shadow:0_0_0_1px_rgba(200,168,102,0.4)]" src="../../assets/flags/eg.svg" alt="" width="32" height="24">
+        <span class="flex-[1] text-[16px] font-semibold">Egypt</span>
+        <span class="font-fraunces text-[18px]">13.2</span>
+        <span class="w-[34px] text-[11px] font-extrabold text-on-deep-muted">EGP</span>
+      </div>
+    
+      <div class="flex items-center gap-[14px] p-[14px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)]">
+        <img class="flex-none w-[32px] h-[24px] rounded-[4px] object-cover [box-shadow:0_0_0_1px_rgba(200,168,102,0.4)]" src="../../assets/flags/lk.svg" alt="" width="32" height="24">
+        <span class="flex-[1] text-[16px] font-semibold">Sri Lanka</span>
+        <span class="font-fraunces text-[18px]">81.7</span>
+        <span class="w-[34px] text-[11px] font-extrabold text-on-deep-muted">LKR</span>
+      </div>
+    
+      <div class="flex items-center gap-[14px] p-[14px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)]">
+        <img class="flex-none w-[32px] h-[24px] rounded-[4px] object-cover [box-shadow:0_0_0_1px_rgba(200,168,102,0.4)]" src="../../assets/flags/ye.svg" alt="" width="32" height="24">
+        <span class="flex-[1] text-[16px] font-semibold">Yemen</span>
+        <span class="font-fraunces text-[18px]">68.1</span>
+        <span class="w-[34px] text-[11px] font-extrabold text-on-deep-muted">YER</span>
+      </div>
+    
+      <div class="flex items-center gap-[14px] p-[14px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)]">
+        <img class="flex-none w-[32px] h-[24px] rounded-[4px] object-cover [box-shadow:0_0_0_1px_rgba(200,168,102,0.4)]" src="../../assets/flags/sa.svg" alt="" width="32" height="24">
+        <span class="flex-[1] text-[16px] font-semibold">Saudi Arabia</span>
+        <span class="font-fraunces text-[18px]">1.021</span>
+        <span class="w-[34px] text-[11px] font-extrabold text-on-deep-muted">SAR</span>
+      </div>
+    
+      <div class="flex items-center gap-[14px] p-[14px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)]">
+        <img class="flex-none w-[32px] h-[24px] rounded-[4px] object-cover [box-shadow:0_0_0_1px_rgba(200,168,102,0.4)]" src="../../assets/flags/om.svg" alt="" width="32" height="24">
+        <span class="flex-[1] text-[16px] font-semibold">Oman</span>
+        <span class="font-fraunces text-[18px]">0.1048</span>
+        <span class="w-[34px] text-[11px] font-extrabold text-on-deep-muted">OMR</span>
+      </div>
+    
+      <div class="flex items-center gap-[14px] p-[14px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)]">
+        <img class="flex-none w-[32px] h-[24px] rounded-[4px] object-cover [box-shadow:0_0_0_1px_rgba(200,168,102,0.4)]" src="../../assets/flags/qa.svg" alt="" width="32" height="24">
+        <span class="flex-[1] text-[16px] font-semibold">Qatar</span>
+        <span class="font-fraunces text-[18px]">0.9912</span>
+        <span class="w-[34px] text-[11px] font-extrabold text-on-deep-muted">QAR</span>
+      </div>
+    
+  </div>
+  <a class="mt-[24px] min-h-[52px] rounded-[999px] [border:1px_solid_#C8A866] text-accent-soft font-extrabold no-underline flex items-center justify-center" href="rates.html">Full rates table</a>
+</section>
+
+<section class="p-[56px_0_0]">
+  <div class="p-[0_20px_18px] flex justify-between items-end">
+    <h2 class="m-0 font-fraunces font-normal text-[32px] tracking-[-0.02em]">Our branches</h2>
+    <a class="text-[14px] font-extrabold no-underline min-h-[44px] inline-flex items-center" href="branches.html">All</a>
+  </div>
+  <div class="m2scroll flex gap-[12px] [overflow-x:auto] p-[0_20px] [scroll-snap-type:x_mandatory]">
+    
+      <article class="flex-none w-[300px] [scroll-snap-align:start] bg-white rounded-[24px] overflow-hidden">
+        <div class="h-[190px] relative overflow-hidden bg-line-soft">
+          <img class="absolute inset-0 w-full h-full object-cover" src="../../assets/img/store-green.jpg" alt="Baniyas Branch">
+          <span class="absolute left-[14px] top-[14px] p-[6px_12px] rounded-[999px] [background:rgba(247,244,238,0.92)] text-deep text-[11px] font-extrabold tracking-[0.12em] uppercase">Abu Dhabi</span>
+        </div>
+        <div class="p-[18px_20px_20px] flex flex-col gap-[12px]">
+          <h3 class="m-0 font-fraunces font-medium text-[22px]">Baniyas Branch</h3>
+          <span class="text-[13px] text-muted">Sat–Thu · 8:30 AM – 10:30 PM</span>
+          <div class="flex gap-[8px]">
+            <a class="flex-[1] min-h-[46px] rounded-[999px] bg-brand text-white font-extrabold text-[14px] no-underline flex items-center justify-center" href="tel:+97125858444">Call</a>
+            <a class="flex-[1] min-h-[46px] rounded-[999px] [border:1px_solid_#DCD3C1] text-ink font-extrabold text-[14px] no-underline flex items-center justify-center" href="branches.html">Directions</a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="flex-none w-[300px] [scroll-snap-align:start] bg-white rounded-[24px] overflow-hidden">
+        <div class="h-[190px] relative overflow-hidden bg-line-soft">
+          <img class="absolute inset-0 w-full h-full object-cover" src="../../assets/img/reception.jpg" alt="Al Ain Branch">
+          <span class="absolute left-[14px] top-[14px] p-[6px_12px] rounded-[999px] [background:rgba(247,244,238,0.92)] text-deep text-[11px] font-extrabold tracking-[0.12em] uppercase">Al Ain</span>
+        </div>
+        <div class="p-[18px_20px_20px] flex flex-col gap-[12px]">
+          <h3 class="m-0 font-fraunces font-medium text-[22px]">Al Ain Branch</h3>
+          <span class="text-[13px] text-muted">Sat–Thu · 9:00 AM – 10:30 PM</span>
+          <div class="flex gap-[8px]">
+            <a class="flex-[1] min-h-[46px] rounded-[999px] bg-brand text-white font-extrabold text-[14px] no-underline flex items-center justify-center" href="tel:+97137817751">Call</a>
+            <a class="flex-[1] min-h-[46px] rounded-[999px] [border:1px_solid_#DCD3C1] text-ink font-extrabold text-[14px] no-underline flex items-center justify-center" href="branches.html">Directions</a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="flex-none w-[300px] [scroll-snap-align:start] bg-white rounded-[24px] overflow-hidden">
+        <div class="h-[190px] relative overflow-hidden bg-line-soft">
+          <img class="absolute inset-0 w-full h-full object-cover" src="../../assets/img/floor.jpg" alt="Downtown Dubai Branch">
+          <span class="absolute left-[14px] top-[14px] p-[6px_12px] rounded-[999px] [background:rgba(247,244,238,0.92)] text-deep text-[11px] font-extrabold tracking-[0.12em] uppercase">Dubai</span>
+        </div>
+        <div class="p-[18px_20px_20px] flex flex-col gap-[12px]">
+          <h3 class="m-0 font-fraunces font-medium text-[22px]">Downtown Dubai Branch</h3>
+          <span class="text-[13px] text-muted">Sat–Thu · 9:00 AM – 10:30 PM</span>
+          <div class="flex gap-[8px]">
+            <a class="flex-[1] min-h-[46px] rounded-[999px] bg-brand text-white font-extrabold text-[14px] no-underline flex items-center justify-center" href="tel:+971504131858">Call</a>
+            <a class="flex-[1] min-h-[46px] rounded-[999px] [border:1px_solid_#DCD3C1] text-ink font-extrabold text-[14px] no-underline flex items-center justify-center" href="branches.html">Directions</a>
+          </div>
+        </div>
+      </article>
+    
+  </div>
+</section>
+
+<section class="p-[56px_20px_0]">
+  <div class="bg-white rounded-[26px] p-[26px_22px] flex flex-col gap-[20px]">
+    <h2 class="m-0 font-fraunces font-normal text-[28px] leading-[1.15]">Send money in three simple steps</h2>
+    <ol class="m-0 p-0 list-none flex flex-col gap-[18px]">
+      <li class="flex gap-[14px] pt-[16px] [border-top:1px_solid_#C8A866]"><span class="font-fraunces text-label w-[26px] flex-none">01</span><span class="flex flex-col gap-[4px]"><strong>Bring your ID</strong><span class="text-[14px] leading-[1.55] text-muted">Emirates ID or passport.</span></span></li>
+      <li class="flex gap-[14px] pt-[16px] [border-top:1px_solid_#C8A866]"><span class="font-fraunces text-label w-[26px] flex-none">02</span><span class="flex flex-col gap-[4px]"><strong>Share recipient details</strong><span class="text-[14px] leading-[1.55] text-muted">Name, number and location, or bank details.</span></span></li>
+      <li class="flex gap-[14px] pt-[16px] [border-top:1px_solid_#C8A866]"><span class="font-fraunces text-label w-[26px] flex-none">03</span><span class="flex flex-col gap-[4px]"><strong>Money arrives fast</strong><span class="text-[14px] leading-[1.55] text-muted">Usually within minutes.</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="p-[56px_20px_0]">
+  <h2 class="m-[0_0_12px] font-fraunces font-normal text-[32px]">Questions, <span class="italic">answered</span></h2>
+  <div class="[border-top:1px_solid_#DCD3C1]">
+    
+      <details class="[border-bottom:1px_solid_#DCD3C1]">
+        <summary class="flex justify-between items-center gap-[14px] min-h-[68px] font-fraunces text-[18px] font-medium">How do I send money?
+          <svg class="m2plus flex-none [transition:transform_.25s]" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E4F25" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"></path></svg>
+        </summary>
+        <p class="m-[0_0_20px] text-[15px] leading-[1.7] text-muted">Visit any branch with a valid ID and your recipient’s details. Our team completes the transfer for you.</p>
+      </details>
+    
+      <details class="[border-bottom:1px_solid_#DCD3C1]">
+        <summary class="flex justify-between items-center gap-[14px] min-h-[68px] font-fraunces text-[18px] font-medium">Is my money safe?
+          <svg class="m2plus flex-none [transition:transform_.25s]" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E4F25" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"></path></svg>
+        </summary>
+        <p class="m-[0_0_20px] text-[15px] leading-[1.7] text-muted">Yes. We are licensed by the Central Bank of the UAE and follow strict security and compliance standards.</p>
+      </details>
+    
+      <details class="[border-bottom:1px_solid_#DCD3C1]">
+        <summary class="flex justify-between items-center gap-[14px] min-h-[68px] font-fraunces text-[18px] font-medium">What verification do I need?
+          <svg class="m2plus flex-none [transition:transform_.25s]" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E4F25" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"></path></svg>
+        </summary>
+        <p class="m-[0_0_20px] text-[15px] leading-[1.7] text-muted">A valid Emirates ID or passport.</p>
+      </details>
+    
+      <details class="[border-bottom:1px_solid_#DCD3C1]">
+        <summary class="flex justify-between items-center gap-[14px] min-h-[68px] font-fraunces text-[18px] font-medium">How do I make a complaint?
+          <svg class="m2plus flex-none [transition:transform_.25s]" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E4F25" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"></path></svg>
+        </summary>
+        <p class="m-[0_0_20px] text-[15px] leading-[1.7] text-muted">Visit a branch, call us, WhatsApp +971 50 413 1858 or email complaints@oasisexchange.ae. We acknowledge within 2 business days.</p>
+      </details>
+    
+  </div>
+</section>
+
+<section class="p-[56px_16px_56px]">
+  <div class="relative rounded-[28px] overflow-hidden min-h-[360px] flex items-end bg-deep">
+    <img class="absolute inset-0 w-full h-full object-cover" src="../../assets/img/store-green.jpg" alt="">
+    <div class="absolute inset-0 [background:linear-gradient(180deg,_rgba(18,38,27,0.15)_0%,_rgba(18,38,27,0.94)_70%)]" aria-hidden="true"></div>
+    <div class="relative p-[26px] flex flex-col gap-[14px] text-white">
+      <h2 class="m-0 font-fraunces font-normal text-[34px] leading-[1.05]">Visit your nearest <span class="italic text-accent-soft">Oasis</span></h2>
+      <a class="min-h-[52px] rounded-[999px] bg-accent text-deep font-extrabold no-underline flex items-center justify-center" href="branches.html">Find a branch</a>
+    </div>
+  </div>
+</section>
+
+<footer class="font-manrope bg-[#0C1C13] text-on-deep-muted w-full box-border p-[48px_20px_28px] flex flex-col gap-[32px]">
+  <div class="flex flex-col gap-[18px]">
+    <h2 class="m-0 font-fraunces font-normal text-[34px] leading-[1.1] text-white">Need today's rate? <span class="italic text-accent">We reply in minutes.</span></h2>
+    <a class="min-h-[54px] rounded-[999px] bg-accent text-deep font-extrabold no-underline flex items-center justify-center gap-[10px]" href="https://wa.me/971504131858">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>
+      WhatsApp +971 50 413 1858</a>
+  </div>
+  <div class="grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] gap-[24px_16px] pt-[28px] [border-top:1px_solid_rgba(200,168,102,0.2)]">
+    <nav class="flex flex-col gap-[12px] text-[15px]" aria-label="Explore">
+      <h3 class="m-0 text-[11px] font-extrabold tracking-[0.2em] uppercase text-accent">Explore</h3>
+      <a class="text-on-deep no-underline" href="rates.html">Exchange rates</a>
+      <a class="text-on-deep no-underline" href="branches.html">Branches</a>
+      <a class="text-on-deep no-underline" href="contact.html">Contact</a>
+    </nav>
+    <nav class="flex flex-col gap-[12px] text-[15px]" aria-label="Legal">
+      <h3 class="m-0 text-[11px] font-extrabold tracking-[0.2em] uppercase text-accent">Legal</h3>
+      <a class="text-on-deep no-underline" href="#">Terms</a>
+      <a class="text-on-deep no-underline" href="#">Privacy</a>
+      <a class="text-on-deep no-underline" href="#">Disclaimer</a>
+      <a class="text-on-deep no-underline" href="#">Cookies</a>
+    </nav>
+  </div>
+  <div class="flex flex-col gap-[10px] text-[14px]">
+    <span class="flex justify-between"><span>Baniyas, Abu Dhabi</span><a class="text-white no-underline" href="tel:+97125858444">+971 2 585 8444</a></span>
+    <span class="flex justify-between"><span>Al Ain</span><a class="text-white no-underline" href="tel:+97137817773">+971 3 781 7773</a></span>
+    <span class="flex justify-between"><span>Downtown Dubai</span><a class="text-white no-underline" href="tel:+971504131858">+971 50 413 1858</a></span>
+  </div>
+  <div class="flex items-center gap-[12px] pt-[24px] [border-top:1px_solid_rgba(255,255,255,0.08)]">
+    <span class="w-[40px] h-[40px] rounded-[50%] bg-page grid place-items-center flex-none"><img class="block w-[26px] h-[23px] object-contain" src="../../assets/img/palms.png" alt="" width="26" height="23"></span>
+    <span class="text-[12px] leading-[1.5]">© 2026 Oasis Exchange. Licensed by the Central Bank of the UAE · [LICENCE NO.]</span>
+  </div>
+</footer>
+
+<nav class="sticky bottom-[0] z-[5] p-[10px_12px_14px] [background:rgba(247,244,238,0.94)] [backdrop-filter:blur(12px)] [-webkit-backdrop-filter:blur(12px)] [border-top:1px_solid_#E7E1D5] grid [grid-template-columns:repeat(3,_minmax(0,_1fr))] gap-[8px]" aria-label="Quick actions">
+  <a class="min-h-[52px] rounded-[16px] bg-deep text-white no-underline flex flex-col items-center justify-center gap-[2px] text-[12px] font-extrabold" href="rates.html">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6CF9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg>Rates</a>
+  <a class="min-h-[52px] rounded-[16px] bg-white text-ink no-underline flex flex-col items-center justify-center gap-[2px] text-[12px] font-extrabold [box-shadow:inset_0_0_0_1px_#E7E1D5]" href="branches.html">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5E2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Branches</a>
+  <a class="min-h-[52px] rounded-[16px] bg-white text-ink no-underline flex flex-col items-center justify-center gap-[2px] text-[12px] font-extrabold [box-shadow:inset_0_0_0_1px_#E7E1D5]" href="https://wa.me/971504131858">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5E2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>WhatsApp</a>
+</nav>
+</div></div>
+<script src="../../assets/js/oasis.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/index.js"></script>
+<script>Oasis.start('M2Home', document.getElementById('app'))</script>
+<script src="../../assets/js/preview.js"></script>
+</body>
+</html>

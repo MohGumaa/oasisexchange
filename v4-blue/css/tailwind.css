@@ -1,0 +1,61 @@
+/* Oasis Exchange, Version 4 in blue. Tailwind CSS v4 source: change the colours here and rebuild. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../**/*.html";
+@source "../**/*.js";
+
+@theme {
+  --color-deep: #07174A;
+  --color-deepest: #040E30;
+  --color-brand: #1D4FF2;
+  --color-brand-soft: #E7EEFF;
+  --color-ink: #0A1F4F;
+  --color-body: #3A4C78;
+  --color-muted: #4A5B85;
+  --color-surface: #F1F5FE;
+  --color-line-strong: #BFD0F7;
+  --color-line: #D8E2F8;
+  --color-on-deep: #D3DFFF;
+  --color-deep-soft: #13265F;
+  --font-display: 'Readex Pro', 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-ibmplexsansarabic: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  body{margin:0}
+  a{color:#1D4FF2}
+  a:hover{color:#07174A}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #6FA0F7;outline-offset:2px}
+  summary{list-style:none;cursor:pointer}
+  summary::-webkit-details-marker{display:none}
+  details[open] .v4x{transform:rotate(45deg)}
+  .v4-bento{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+  .v4-big{grid-row:span 2}
+  .v4-row2{grid-column:1/-1}
+  .v4-tiles{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .v4-panel{position:absolute;right:20px;top:20px;bottom:20px;width:396px;border-radius:24px}
+  .v4-lift{transition:transform .2s ease}
+  .v4-lift:hover{transform:translateY(-4px)}
+  .v4-arr{transition:transform .2s ease}
+  a:hover>.v4-arr,a:hover .v4-arr{transform:translateX(4px)}
+  .v4-line:hover{background:#1A2F70}
+  .v4-opt:hover,.v4-chip:hover{background:#F1F5FE !important}
+  .v4-tile:hover{border-color:#6F95FF !important}
+  .v4-pin{transition:width .15s,height .15s}
+  .v4-pin:hover{width:38px !important;height:38px !important}
+  @keyframes v4d{to{stroke-dashoffset:-32}}
+  .v4-dash{animation:v4d 1.4s linear infinite}
+  @media (prefers-reduced-motion:reduce){.v4-dash{animation:none}.v4-lift,.v4-arr,.v4-pin{transition:none}}
+  @container (max-width:940px){.v4-bento{grid-template-columns:minmax(0,1fr)}.v4-big{grid-row:auto;min-height:440px !important}.v4-panel{position:static;width:auto;border-radius:0}.v4-photo img[alt^="Customers"]{height:260px !important}.v4-map{display:none}.v4-tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.v4-full{width:100%;box-sizing:border-box}}
+  .v4-tr:hover{background:#F6F9FF}
+  a:hover>.v4-arr,a:hover .v4-arr{transform:translateX(-4px)}
+  .v4-wide{display:inline-flex}
+  .v4-slim{display:none}
+  .v4-nav:hover{background:#22387F}
+  @container (max-width:1120px){.v4-wide{display:none}.v4-slim{display:inline-flex}}
+}
+@layer components {
+  .font-inherit { font: inherit; }
+}

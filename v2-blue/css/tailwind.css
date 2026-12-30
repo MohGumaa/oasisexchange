@@ -1,0 +1,67 @@
+/* Oasis Exchange, Version 2 in blue. Tailwind CSS v4 source: change the colours here and rebuild. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../**/*.html";
+@source "../**/*.js";
+
+@theme {
+  --color-deep: #0B1D46;
+  --color-brand: #1E45A3;
+  --color-muted: #565B63;
+  --color-accent: #C8A866;
+  --color-accent-soft: #E6CF9C;
+  --color-label: #3C5A92;
+  --color-line: #CED4DF;
+  --color-line-soft: #DEE2E9;
+  --color-page: #F2F4F8;
+  --color-surface: #E6EAEF;
+  --color-ink: #09193E;
+  --color-body: #383C43;
+  --color-on-deep: #D6DEEE;
+  --color-on-deep-muted: #B5BFD2;
+  --font-manrope: 'Manrope', system-ui, sans-serif;
+  --font-fraunces: 'Fraunces', Georgia, serif;
+}
+
+@layer base {
+  body{margin:0}
+  a{color:#1E45A3}
+  a:hover{color:#0B1D46}
+  details summary{list-style:none;cursor:pointer}
+  details summary::-webkit-details-marker{display:none}
+  details[open] .v2plus{transform:rotate(45deg)}
+  input:focus,button:focus-visible,a:focus-visible{outline:2px solid #C8A866;outline-offset:3px}
+  .v2card img{transition:transform .6s ease}
+  .v2card:hover img{transform:scale(1.04)}
+  .v2row:hover{background:#F8F9FC}
+  button:focus-visible,a:focus-visible{outline:2px solid #C8A866;outline-offset:3px}
+  a:focus-visible{outline:2px solid #C8A866;outline-offset:3px}
+  input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #C8A866;outline-offset:3px}
+  .v2res:hover strong{text-decoration:underline;text-decoration-color:#C8A866;text-underline-offset:5px}
+  details[open] .m2plus{transform:rotate(45deg)}
+  input:focus,button:focus-visible,a:focus-visible{outline:2px solid #C8A866;outline-offset:2px}
+  .m2scroll{scrollbar-width:none}
+  .m2scroll::-webkit-scrollbar{display:none}
+  input:focus,a:focus-visible{outline:2px solid #C8A866;outline-offset:2px}
+  button:focus-visible,a:focus-visible{outline:2px solid #C8A866;outline-offset:2px}
+  input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #C8A866;outline-offset:2px}
+  a:focus-visible{outline:2px solid #C8A866;outline-offset:2px}
+}
+@layer components {
+  .font-inherit { font: inherit; }
+}
+
+/* Phone layout */
+@media (max-width: 640px) {
+  body:not(.v2-mobile) #app h1 { font-size: clamp(34px, 10.4vw, 46px); line-height: 1.08; }
+  body:not(.v2-mobile) #app h2:is([class*="text-[3"], [class*="text-[4"], [class*="text-[5"], [class*="text-[6"]) { font-size: clamp(26px, 7.6vw, 34px); line-height: 1.14; }
+  body:not(.v2-mobile) #app h1, body:not(.v2-mobile) #app h2 { overflow-wrap: break-word; }
+  body:not(.v2-mobile) #app [class*="flex-["] { min-width: 0; flex-basis: 100%; }
+  body:not(.v2-mobile) header nav { gap: 10px 12px; padding: 12px 18px; }
+  body:not(.v2-mobile) header nav > div:nth-of-type(1) { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  body:not(.v2-mobile) header nav > div:nth-of-type(1) a { flex: none; }
+  body:not(.v2-mobile) header nav > div:nth-of-type(2) > :is(span, a:last-child) { display: none; }
+}
+.v2-mobile #app > div { width: 100%; max-width: 480px; margin: 0 auto; }
+@media (max-width: 640px) { body:not(.v2-mobile) header > div:first-child > div > div:last-child { display: none; } }
