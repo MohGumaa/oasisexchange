@@ -6,7 +6,7 @@ Oasis.define('V2Legal', `
   <div class="max-w-[1280px] mx-auto my-0 p-[72px_32px_64px] flex flex-col gap-[20px]">
     <nav class="text-[14px] text-on-deep-muted" aria-label="Breadcrumb"><a class="text-on-deep-muted no-underline" href="index.html">Home</a> <span class="text-accent">/</span> Legal <span class="text-accent">/</span> <span class="text-white">{{doc.title}}</span></nav>
     <h1 class="m-0 font-fraunces font-normal text-[64px] tracking-[-0.03em]">{{doc.title}}</h1>
-    <p class="m-0 text-[15px] text-on-deep-muted">Last updated: [DATE] · Draft wording — to be reviewed by legal counsel before publishing.</p>
+    <p class="m-0 text-[15px] text-on-deep-muted">Last updated: 31 Dec 2026 · Draft wording — to be reviewed by legal counsel before publishing.</p>
   </div>
 </section>
 

@@ -21,7 +21,7 @@ Oasis.define('V4Branches', `
     const BR = [
       { key: 'baniyas', name: 'Baniyas', city: 'Abu Dhabi', img: '../assets/img/store-green.jpg', tel: 'tel:+97125858444', phone: '+971 2 585 8444', phone2: '+971 2 585 8778', address: '[Shop, building, street], Baniyas, Abu Dhabi', week: '8:30 AM to 10:30 PM', fri: '9:00 AM to 12:00 PM, 4:30 PM to 10:00 PM', w: [[510, 1350]], f: [[540, 720], [990, 1320]], map: 'https://www.google.com/maps/search/?api=1&query=Oasis+Exchange+Baniyas+Abu+Dhabi' },
       { key: 'alain', name: 'Al Ain', city: 'Al Ain', img: '../assets/img/reception.jpg', tel: 'tel:+97137817751', phone: '+971 3 781 7751', phone2: '+971 3 781 7773', address: '[Shop, building, street], Al Ain', week: '9:00 AM to 10:30 PM', fri: '4:30 PM to 8:30 PM', w: [[540, 1350]], f: [[990, 1230]], map: 'https://www.google.com/maps/search/?api=1&query=Oasis+Exchange+Al+Ain' },
-      { key: 'dubai', name: 'Downtown Dubai', city: 'Dubai', img: '../assets/img/floor.jpg', tel: '', phone: '[Phone number]', phone2: '', address: '[Shop, building, street], Downtown Dubai', week: '[Opening hours]', fri: '[Friday hours]', w: null, f: null, map: 'https://www.google.com/maps/search/?api=1&query=Oasis+Exchange+Downtown+Dubai' }
+      { key: 'dubai', name: 'Downtown Dubai', city: 'Dubai', img: '../assets/img/floor.jpg', tel: '', phone: '[Phone number]', phone2: '', address: '[Shop, building, street], Downtown Dubai', week: '9:00 AM to 10:30 PM', fri: '4:30 PM to 10:00 PM', w: [[540, 1350]], f: [[990, 1320]], map: 'https://www.google.com/maps/search/?api=1&query=Oasis+Exchange+Downtown+Dubai' }
     ];
     const dxb = new Date(Date.now() + 4 * 3600000);
     const day = dxb.getUTCDay(), min = dxb.getUTCHours() * 60 + dxb.getUTCMinutes();

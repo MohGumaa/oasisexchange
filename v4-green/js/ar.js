@@ -133,7 +133,7 @@ Oasis.define('V4HomeAr', `
     const BR = [
       { key: 'baniyas', name: 'بني ياس', city: 'Abu Dhabi', img: '../assets/img/store-green.jpg', tel: 'tel:+97125858444', phone: '+971 2 585 8444', phone2: '+971 2 585 8778', address: '[المحل، المبنى، الشارع]، بني ياس، أبوظبي', week: '8:30 ص – 10:30 م', fri: '9:00 ص – 12:00 م، 4:30 م – 10:00 م', w: [[510, 1350]], f: [[540, 720], [990, 1320]], map: 'https://www.google.com/maps/search/?api=1&query=Oasis+Exchange+Baniyas+Abu+Dhabi' },
       { key: 'alain', name: 'العين', city: 'Al Ain', img: '../assets/img/reception.jpg', tel: 'tel:+97137817751', phone: '+971 3 781 7751', phone2: '+971 3 781 7773', address: '[المحل، المبنى، الشارع]، العين', week: '9:00 ص – 10:30 م', fri: '4:30 م – 8:30 م', w: [[540, 1350]], f: [[990, 1230]], map: 'https://www.google.com/maps/search/?api=1&query=Oasis+Exchange+Al+Ain' },
-      { key: 'dubai', name: 'وسط مدينة دبي', city: 'Dubai', img: '../assets/img/floor.jpg', tel: '', phone: '[رقم الهاتف]', phone2: '', address: '[المحل، المبنى، الشارع]، وسط مدينة دبي', week: '[أوقات العمل]', fri: '[أوقات الجمعة]', w: null, f: null, map: 'https://www.google.com/maps/search/?api=1&query=Oasis+Exchange+Downtown+Dubai' }
+      { key: 'dubai', name: 'وسط مدينة دبي', city: 'Dubai', img: '../assets/img/floor.jpg', tel: '', phone: '[رقم الهاتف]', phone2: '', address: '[المحل، المبنى، الشارع]، وسط مدينة دبي', week: '9:00 ص – 10:30 م', fri: '4:30 م – 10:00 م', w: [[540, 1350]], f: [[990, 1320]], map: 'https://www.google.com/maps/search/?api=1&query=Oasis+Exchange+Downtown+Dubai' }
     ];
     const dxb = new Date(Date.now() + 4 * 3600000);
     const day = dxb.getUTCDay(), min = dxb.getUTCHours() * 60 + dxb.getUTCMinutes();

@@ -15,7 +15,7 @@ Oasis.define('Rates', `
     </div>
     <div class="flex gap-[14px] items-center p-[16px_20px] rounded-[20px] [background:rgba(255,255,255,0.07)] [border:1px_solid_rgba(255,255,255,0.14)]">
       <span class="w-[44px] h-[44px] rounded-[14px] bg-brand grid place-items-center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
-      <span class="flex flex-col gap-[2px]"><span class="text-[13px] text-on-deep-muted">Last updated</span><strong class="text-[17px]">[Date · Time] GST</strong></span>
+      <span class="flex flex-col gap-[2px]"><span class="text-[13px] text-on-deep-muted">Last updated</span><strong class="text-[17px]">{{stamp}}</strong></span>
     </div>
   </div>
 </section>
@@ -133,7 +133,7 @@ Oasis.define('Rates', `
     ].map(([flag, country, currency, buy, sell, transfer]) => ({ flag: F[flag], country, currency, buy, sell, transfer }));
     const q = this.state.q.trim().toLowerCase();
     const rows = D.filter((r) => !q || r.country.toLowerCase().includes(q) || r.currency.toLowerCase().includes(q));
-    return {
+    return { stamp: Oasis.stamp(),
       q: this.state.q, onQ: (e) => this.setState({ q: e.target.value }),
       featured: D.filter((r) => ['USD', 'EUR', 'GBP', 'SAR'].includes(r.currency)),
       rows, count: D.length, empty: rows.length === 0

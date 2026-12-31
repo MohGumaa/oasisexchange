@@ -49,9 +49,7 @@ Oasis.define('About', `
 
 <section class="max-w-[1240px] mx-auto my-0 p-[120px_24px_0]">
   <div class="bg-deep text-white rounded-[34px] overflow-hidden flex flex-wrap">
-    <div class="flex-[1_1_360px] min-h-[440px] bg-[#E5ECFB] flex flex-col items-center justify-center gap-[8px] text-brand-ink text-[12px] font-bold tracking-[0.06em]">
-      <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
-      Owner portrait</div>
+    <img class="flex-[1_1_360px] min-w-0 block w-full h-[auto] min-h-[440px] object-cover [object-position:50%_20%]" src="../assets/img/team-1.jpg" alt="[Owner name], Founder and Chairman">
     <div class="flex-[1.4_1_460px] p-[52px] flex flex-col gap-[22px] justify-center">
       <span class="text-[13px] font-extrabold text-accent tracking-[0.14em] uppercase">A message from our owner</span>
       <blockquote class="m-0 text-[28px] leading-[1.45] font-semibold tracking-[-0.01em]">“[Owner's message — two or three sentences on why Oasis was founded and the promise it makes to every customer.]”</blockquote>
@@ -71,10 +69,7 @@ Oasis.define('About', `
   <div class="grid [grid-template-columns:repeat(auto-fill,_minmax(260px,_1fr))] gap-[18px]">
     <template data-each="team" data-as="m">
       <div class="bg-white [border:1px_solid_#D7DDE9] rounded-[26px] p-[12px] flex flex-col gap-[14px]">
-        <div class="[aspect-ratio:1_/_1] rounded-[18px] bg-[#E5ECFB] flex flex-col items-center justify-center gap-[6px] text-brand-ink">
-          <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
-          <span class="text-[11px] font-bold tracking-[0.06em]">Photo</span>
-        </div>
+        <img class="block w-full [aspect-ratio:1_/_1] object-cover [object-position:50%_20%] rounded-[18px] bg-surface" src="{{m.img}}" alt="{{m.role}}">
         <div class="p-[0_10px_10px] flex flex-col gap-[4px]">
           <strong class="text-[17px]">{{m.name}}</strong>
           <span class="text-[14px] text-muted">{{m.role}}</span>
@@ -140,10 +135,10 @@ Oasis.define('About', `
         { n: '03', t: 'Simplicity', d: 'Clear steps, friendly staff and fast service — sending money should never feel complicated.' }
       ],
       team: [
-        { name: '[Owner name]', role: 'Founder & Chairman' },
-        { name: '[Name]', role: 'General Manager' },
-        { name: '[Name]', role: 'Head of Compliance (MLRO)' },
-        { name: '[Name]', role: 'Head of Operations & Treasury' }
+        { name: '[Owner name]', role: 'Founder & Chairman', img: '../assets/img/team-1.jpg' },
+        { name: '[Name]', role: 'General Manager', img: '../assets/img/team-2.jpg' },
+        { name: '[Name]', role: 'Head of Compliance (MLRO)', img: '../assets/img/team-3.jpg' },
+        { name: '[Name]', role: 'Head of Operations & Treasury', img: '../assets/img/team-4.jpg' }
       ],
       branches: [
         { name: 'Baniyas Branch', city: 'Abu Dhabi', img: '../assets/img/store-blue.jpg', phone: '+971 2 585 8444', about: '[Short description of the Baniyas branch — the community it serves and the services offered.]' },

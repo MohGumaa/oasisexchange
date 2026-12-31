@@ -10,7 +10,7 @@ Oasis.define('Legal', `
   <div class="max-w-[1240px] mx-auto my-0 p-[52px_24px_56px] flex flex-col gap-[14px] relative">
     <nav class="text-[14px] text-on-deep-muted" aria-label="Breadcrumb"><a class="text-on-deep-muted no-underline" href="index.html">Home</a> / <span>Legal</span> / <span class="text-white">{{doc.title}}</span></nav>
     <h1 class="m-0 text-[52px] font-extrabold tracking-[-0.035em]">{{doc.title}}</h1>
-    <p class="m-0 text-[15px] text-on-deep">Last updated: [DATE] · Draft wording — to be reviewed by Oasis Exchange's legal counsel before publishing.</p>
+    <p class="m-0 text-[15px] text-on-deep">Last updated: 31 Dec 2026 · Draft wording — to be reviewed by Oasis Exchange's legal counsel before publishing.</p>
   </div>
 </section>
 

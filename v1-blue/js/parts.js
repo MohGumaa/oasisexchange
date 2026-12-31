@@ -9,6 +9,7 @@ Oasis.define('Header', `
           Licensed by the Central Bank of the UAE
         </span>
         <span class="inline-flex items-center gap-[8px]"><span class="w-[6px] h-[6px] rounded-[50%] bg-[#3DDC84]"></span>USD/AED <strong class="text-white font-bold">3.6725</strong></span>
+        <span class="inline-flex items-center gap-[8px]"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{stamp}}</span>
       </div>
       <div class="flex flex-wrap items-center gap-[4px_20px]">
         <a class="text-[#E2E8F6] no-underline min-h-[28px] inline-flex items-center" href="tel:+97137817773">+971 3 781 7773</a>
@@ -32,10 +33,10 @@ Oasis.define('Header', `
       <div class="flex flex-wrap items-center gap-[2px]">
         <template data-each="items" data-as="item">
           <template data-if="item.on">
-            <a class="relative min-h-[44px] inline-flex items-center p-[0_16px] rounded-[12px] bg-brand-soft text-brand-ink font-bold text-[15px] no-underline" href="{{item.href}}" aria-current="page">{{item.label}}</a>
+            <a class="relative min-h-[44px] inline-flex items-center p-[0_13px] rounded-[12px] bg-brand-soft text-brand-ink font-bold text-[15px] no-underline" href="{{item.href}}" aria-current="page">{{item.label}}</a>
           </template>
           <template data-if="item.off">
-            <a class="min-h-[44px] inline-flex items-center p-[0_16px] rounded-[12px] text-body font-semibold text-[15px] no-underline" href="{{item.href}}">{{item.label}}</a>
+            <a class="min-h-[44px] inline-flex items-center p-[0_13px] rounded-[12px] text-body font-semibold text-[15px] no-underline" href="{{item.href}}">{{item.label}}</a>
           </template>
         </template>
       </div>
@@ -51,16 +52,21 @@ Oasis.define('Header', `
   </div>
 </header>
 `, class Component extends Oasis.Component {
+  constructor(p) { super(p); this.state = { now: Date.now() }; }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ now: Date.now() }), 30000); }
   renderVals() {
     const a = this.props.active ?? 'home';
     const items = [
       ['home', 'Home', 'index.html'],
-      ['rates', 'Exchange Rates', 'rates.html'],
+      ['rates', 'Rates', 'rates.html'],
+      ['services', 'Services', 'services.html'],
       ['branches', 'Branches', 'branches.html'],
+      ['news', 'News', 'news.html'],
+      ['careers', 'Careers', 'careers.html'],
       ['about', 'About', 'about.html'],
       ['contact', 'Contact', 'contact.html']
     ].map(([k, label, href]) => ({ label, href, on: k === a, off: k !== a }));
-    return { items };
+    return { items, stamp: Oasis.stamp(this.state.now, true) };
   }
 });
 
@@ -96,7 +102,10 @@ Oasis.define('Footer', `
         <h2 class="m-[0_0_6px] text-[13px] font-bold tracking-[0.12em] uppercase text-white">Company</h2>
         <a class="text-on-deep-muted no-underline" href="about.html">About us</a>
         <a class="text-on-deep-muted no-underline" href="rates.html">Exchange rates</a>
+        <a class="text-on-deep-muted no-underline" href="services.html">Services</a>
         <a class="text-on-deep-muted no-underline" href="branches.html">Our branches</a>
+        <a class="text-on-deep-muted no-underline" href="news.html">News</a>
+        <a class="text-on-deep-muted no-underline" href="careers.html">Careers</a>
       </nav>
       <nav class="flex-[1_1_150px] flex flex-col gap-[12px]" aria-label="Support">
         <h2 class="m-[0_0_6px] text-[13px] font-bold tracking-[0.12em] uppercase text-white">Support</h2>

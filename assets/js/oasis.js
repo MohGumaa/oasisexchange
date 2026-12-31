@@ -76,8 +76,15 @@
     while (from.childNodes.length > next.length) from.removeChild(from.lastChild);
   }
 
+  /* UAE date and time, for example "Thu, 31 Dec 2026 · 9:05 AM GST" */
+  const stamp = (ms, weekday, lang) => {
+    const now = new Date(ms || Date.now()), zone = { timeZone: 'Asia/Dubai' }, ar = lang === 'ar' && 'ar-AE-u-nu-latn-ca-gregory';
+    const date = now.toLocaleDateString(ar || 'en-GB', { ...zone, ...(weekday && { weekday: 'short' }), day: '2-digit', month: 'short', year: 'numeric' });
+    return date + ' · ' + now.toLocaleTimeString(ar || 'en-US', { ...zone, hour: 'numeric', minute: '2-digit' }) + (ar ? '' : ' GST');
+  };
+
   window.Oasis = {
-    Component,
+    Component, stamp,
     parts: {},
     define(name, template, Class) { const t = document.createElement('template'); t.innerHTML = template.trim(); this.parts[name] = { t, Class }; },
     start(name, root) {

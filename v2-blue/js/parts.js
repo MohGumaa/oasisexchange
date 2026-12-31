@@ -27,10 +27,10 @@ Oasis.define('V2Header', `
     <div class="flex flex-wrap items-center gap-[4px] p-[5px] rounded-[999px] [background:rgba(255,255,255,0.05)] [border:1px_solid_rgba(255,255,255,0.08)]">
       <template data-each="items" data-as="item">
         <template data-if="item.on">
-          <a class="min-h-[42px] inline-flex items-center p-[0_18px] rounded-[999px] bg-page text-deep font-extrabold text-[14px] no-underline" href="{{item.href}}" aria-current="page">{{item.label}}</a>
+          <a class="min-h-[42px] inline-flex items-center p-[0_14px] rounded-[999px] bg-page text-deep font-extrabold text-[14px] no-underline" href="{{item.href}}" aria-current="page">{{item.label}}</a>
         </template>
         <template data-if="item.off">
-          <a class="min-h-[42px] inline-flex items-center p-[0_18px] rounded-[999px] [color:rgba(255,255,255,0.82)] font-semibold text-[14px] no-underline" href="{{item.href}}">{{item.label}}</a>
+          <a class="min-h-[42px] inline-flex items-center p-[0_14px] rounded-[999px] [color:rgba(255,255,255,0.82)] font-semibold text-[14px] no-underline" href="{{item.href}}">{{item.label}}</a>
         </template>
       </template>
     </div>
@@ -55,8 +55,11 @@ Oasis.define('V2Header', `
     const a = this.props.active ?? 'home';
     const items = [
       ['home', 'Home', 'index.html'],
-      ['rates', 'Exchange Rates', 'rates.html'],
+      ['rates', 'Rates', 'rates.html'],
+      ['services', 'Services', 'services.html'],
       ['branches', 'Branches', 'branches.html'],
+      ['news', 'News', 'news.html'],
+      ['careers', 'Careers', 'careers.html'],
       ['about', 'About', 'about.html'],
       ['contact', 'Contact', 'contact.html']
     ].map(([k, label, href]) => ({ label, href, on: k === a, off: k !== a }));
@@ -95,7 +98,10 @@ Oasis.define('V2Footer', `
       <nav class="flex-[1_1_150px] flex flex-col gap-[14px]" aria-label="Explore">
         <h2 class="m-[0_0_4px] text-[12px] font-extrabold tracking-[0.2em] uppercase text-accent">Explore</h2>
         <a class="text-on-deep no-underline" href="rates.html">Exchange rates</a>
+        <a class="text-on-deep no-underline" href="services.html">Services</a>
         <a class="text-on-deep no-underline" href="branches.html">Our branches</a>
+        <a class="text-on-deep no-underline" href="news.html">News</a>
+        <a class="text-on-deep no-underline" href="careers.html">Careers</a>
         <a class="text-on-deep no-underline" href="about.html">About us</a>
         <a class="text-on-deep no-underline" href="contact.html">Contact</a>
       </nav>

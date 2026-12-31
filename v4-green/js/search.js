@@ -20,6 +20,7 @@ Oasis.define('V4Search', `
     const perAed = (c, mode) => c.mid * MARGIN[mode];
     const A = CUR.map((c) => ({ flag: c.flag, title: c.country + ', ' + c.name, ex: '1 AED = ' + fmt(perAed(c, 'send')) + ' ' + c.code + ' when you send money', href: 'rates.html', t: c.country + c.code + c.name }))
       .concat([['Baniyas branch', 'Abu Dhabi. Phone +971 2 585 8444'], ['Al Ain branch', 'Al Ain. Phone +971 3 781 7751'], ['Downtown Dubai branch', 'Dubai']].map((b) => ({ pin: true, title: b[0], ex: b[1], href: 'branches.html', t: b[0] + b[1] })))
+      .concat([['Services', 'Cash pick-up, bank transfers and currency exchange.', 'services.html', 'send money transfer'], ['News and guides', 'Branch updates and advice on sending money.', 'news.html', 'tips safety scams blog'], ['Careers', 'Open jobs at our branches and head office.', 'careers.html', 'jobs vacancies work apply']].map((b) => ({ ask: true, title: b[0], ex: b[1], href: b[2], t: b.join(' ') })))
       .concat([['What ID do I need?', 'A valid government ID, such as your Emirates ID or passport.'], ['How do I make a complaint?', 'In any branch, by phone, on WhatsApp or by email.'], ['How do I send money?', 'Bring your ID and the details of the person receiving it.']].map((b) => ({ ask: true, title: b[0], ex: b[1], href: 'contact.html', t: b[0] + b[1] })));
     const q = this.state.q.trim().toLowerCase();
     const results = q ? A.filter((a) => a.t.toLowerCase().includes(q)) : [];

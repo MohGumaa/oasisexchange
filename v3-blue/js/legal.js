@@ -5,7 +5,7 @@ Oasis.define('V3Legal', `
 <section class="max-w-[1280px] mx-auto my-0 p-[56px_32px_40px] flex flex-col gap-[12px]">
   <nav class="text-[14px] text-muted" aria-label="Breadcrumb"><a class="text-muted no-underline" href="index.html">Home</a> / Legal / <span class="text-deep">{{doc.title}}</span></nav>
   <h1 class="m-0 font-cormorantgaramond font-semibold text-[64px] tracking-[-0.01em]">{{doc.title}}</h1>
-  <p class="m-0 text-[14px] text-muted">Last updated [DATE] · Draft wording, to be reviewed by legal counsel before publishing.</p>
+  <p class="m-0 text-[14px] text-muted">Last updated 31 Dec 2026 · Draft wording, to be reviewed by legal counsel before publishing.</p>
 </section>
 
 <section class="max-w-[1280px] mx-auto my-0 p-[0_32px_120px] flex flex-wrap gap-[48px] items-start">

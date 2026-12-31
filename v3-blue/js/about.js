@@ -43,7 +43,7 @@ Oasis.define('V3About', `
 
 <section class="max-w-[1280px] mx-auto my-0 p-[120px_32px_0]">
   <div class="rounded-[32px] bg-surface p-[20px] flex flex-wrap gap-[40px] items-center">
-    <img class="flex-[0_1_340px] min-w-[240px] [aspect-ratio:1_/_1] object-cover rounded-[22px] bg-line" src="../assets/img/avatar.jpg" alt="[Owner name], Founder and Chairman">
+    <img class="flex-[0_1_340px] min-w-[240px] [aspect-ratio:1_/_1] object-cover rounded-[22px] bg-line" src="../assets/img/team-1.jpg" alt="[Owner name], Founder and Chairman">
     <div class="flex-[1_1_440px] p-[20px_28px_20px_0] flex flex-col gap-[22px]">
       <svg aria-hidden="true" width="40" height="32" viewBox="0 0 40 32" fill="#2658D6"><path d="M0 32V18C0 8 6 1.5 16 0l2 4c-5 1.6-8 5-8.5 10H16v18H0zm22 0V18c0-10 6-16.5 16-18l2 4c-5 1.6-8 5-8.5 10H38v18H22z"></path></svg>
       <blockquote class="m-0 font-intertight font-semibold text-[28px] leading-[1.35] tracking-[-0.02em]">[Owner's message — two or three sentences on why Oasis was founded and the promise it makes to every customer.]</blockquote>
@@ -107,7 +107,6 @@ Oasis.define('V3About', `
 </div>
 `, class Component extends Oasis.Component {
   renderVals() {
-    const avatar = '../assets/img/avatar.jpg';
     return {
       values: [
         { n: '01', t: 'Trust', d: 'Licensed, regulated and transparent — every transaction handled to the highest compliance standards.' },
@@ -115,10 +114,10 @@ Oasis.define('V3About', `
         { n: '03', t: 'Simplicity', d: 'Clear steps, friendly staff and fast service — sending money should never feel complicated.' }
       ],
       team: [
-        { name: '[Owner name]', role: 'Founder & Chairman', img: '../assets/img/avatar.jpg' },
-        { name: '[Name]', role: 'General Manager', img: avatar },
-        { name: '[Name]', role: 'Head of Compliance (MLRO)', img: avatar },
-        { name: '[Name]', role: 'Head of Operations & Treasury', img: avatar }
+        { name: '[Owner name]', role: 'Founder & Chairman', img: '../assets/img/team-1.jpg' },
+        { name: '[Name]', role: 'General Manager', img: '../assets/img/team-2.jpg' },
+        { name: '[Name]', role: 'Head of Compliance (MLRO)', img: '../assets/img/team-3.jpg' },
+        { name: '[Name]', role: 'Head of Operations & Treasury', img: '../assets/img/team-4.jpg' }
       ],
       branches: [
         { name: 'Baniyas Branch', img: '../assets/img/store-blue.jpg', phone: '+971 2 585 8444', about: 'Abu Dhabi · [Short description of the branch]' },

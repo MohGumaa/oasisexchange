@@ -1,6 +1,15 @@
 /* Shared header and footer */
 Oasis.define('V3Header', `
 <header class="font-inter text-deep bg-page w-full [border-bottom:1px_solid_#E6DCC8]">
+  <div class="bg-surface text-muted text-[13px]">
+    <div class="max-w-[1280px] mx-auto my-0 p-[9px_32px] flex flex-wrap items-center justify-between gap-[4px_24px]">
+      <span>Licensed by the Central Bank of the UAE</span>
+      <span class="inline-flex flex-wrap items-center gap-[4px_18px]">
+        <span class="inline-flex items-center gap-[8px]"><img class="w-[20px] h-[15px] rounded-[3px] object-cover" src="../assets/flags/us.svg" alt="" width="20" height="15">USD/AED <strong class="text-deep font-bold">3.6725</strong></span>
+        <span class="inline-flex items-center gap-[7px]"><span class="w-[6px] h-[6px] rounded-[50%] bg-[#16A34A]"></span>{{time}}</span>
+      </span>
+    </div>
+  </div>
   <nav class="max-w-[1280px] mx-auto my-0 p-[16px_32px] flex flex-wrap items-center justify-between gap-[14px_28px]" aria-label="Main">
     <a class="inline-flex items-center gap-[10px] no-underline text-deep" href="index.html" aria-label="Oasis Exchange home">
       <img class="block w-[44px] h-[39px] object-contain" src="../assets/img/palms.png" alt="" width="44" height="39">
@@ -17,12 +26,6 @@ Oasis.define('V3Header', `
       </template>
     </div>
     <div class="flex items-center gap-[10px]">
-      <span class="inline-flex items-center gap-[10px] h-[44px] p-[0_14px] rounded-[12px] bg-surface text-[13px] text-muted">
-        <img class="w-[20px] h-[15px] rounded-[3px] object-cover" src="../assets/flags/us.svg" alt="" width="20" height="15">
-        <span><strong class="text-deep font-bold">3.6725</strong> AED</span>
-        <span class="w-[1px] h-[16px] bg-line-strong"></span>
-        <span class="inline-flex items-center gap-[6px]"><span class="w-[6px] h-[6px] rounded-[50%] bg-[#16A34A]"></span>{{time}}</span>
-      </span>
       <a class="min-h-[44px] p-[0_10px] inline-flex items-center text-deep no-underline text-[15px] font-medium" href="#" lang="ar">عربي</a>
       <a class="min-h-[44px] p-[0_18px] rounded-[12px] bg-deep text-white font-semibold text-[14px] no-underline inline-flex items-center" href="branches.html">Find a branch</a>
     </div>
@@ -33,12 +36,15 @@ Oasis.define('V3Header', `
   componentDidMount() { this.timer = setInterval(() => this.setState({ now: Date.now() }), 30000); }
   componentWillUnmount() { clearInterval(this.timer); }
   renderVals() {
-    const t = new Date(this.state.now).toLocaleTimeString('en-US', { timeZone: 'Asia/Dubai', hour: 'numeric', minute: '2-digit' }) + ' GST';
+    const t = Oasis.stamp(this.state.now, true);
     const a = this.props.active ?? 'home';
     const items = [
       ['home', 'Home', 'index.html'],
       ['rates', 'Rates', 'rates.html'],
+      ['services', 'Services', 'services.html'],
       ['branches', 'Branches', 'branches.html'],
+      ['news', 'News', 'news.html'],
+      ['careers', 'Careers', 'careers.html'],
       ['about', 'About', 'about.html'],
       ['contact', 'Contact', 'contact.html']
     ].map(([k, label, href]) => ({ label, href, on: k === a, off: k !== a }));
@@ -62,7 +68,10 @@ Oasis.define('V3Footer', `
     <nav class="flex flex-col gap-[12px] text-[15px]" aria-label="Explore">
       <h2 class="m-[0_0_4px] font-intertight text-[14px] font-bold text-deep">Explore</h2>
       <a class="text-muted no-underline" href="rates.html">Exchange rates</a>
+      <a class="text-muted no-underline" href="services.html">Services</a>
       <a class="text-muted no-underline" href="branches.html">Branches</a>
+      <a class="text-muted no-underline" href="news.html">News</a>
+      <a class="text-muted no-underline" href="careers.html">Careers</a>
       <a class="text-muted no-underline" href="about.html">About us</a>
       <a class="text-muted no-underline" href="contact.html">Contact</a>
     </nav>

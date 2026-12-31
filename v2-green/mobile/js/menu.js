@@ -10,12 +10,15 @@ Oasis.define('M2Menu', `
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
     </a>
   </div>
-  <nav class="p-[28px_20px_0] flex flex-col" aria-label="Main">
-    <a class="flex justify-between items-center p-[16px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-accent-soft no-underline font-fraunces text-[34px] italic" href="index.html">Home<span class="font-manrope text-[12px] [font-style:normal] text-on-deep-muted">01</span></a>
-    <a class="flex justify-between items-center p-[16px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[34px]" href="rates.html">Exchange rates<span class="font-manrope text-[12px] text-on-deep-muted">02</span></a>
-    <a class="flex justify-between items-center p-[16px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[34px]" href="branches.html">Branches<span class="font-manrope text-[12px] text-on-deep-muted">03</span></a>
-    <a class="flex justify-between items-center p-[16px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[34px]" href="index.html">About us<span class="font-manrope text-[12px] text-on-deep-muted">04</span></a>
-    <a class="flex justify-between items-center p-[16px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[34px]" href="contact.html">Contact<span class="font-manrope text-[12px] text-on-deep-muted">05</span></a>
+  <nav class="p-[16px_20px_0] flex flex-col" aria-label="Main">
+    <a class="flex justify-between items-center p-[9px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-accent-soft no-underline font-fraunces text-[27px] italic" href="index.html">Home<span class="font-manrope text-[12px] [font-style:normal] text-on-deep-muted">01</span></a>
+    <a class="flex justify-between items-center p-[9px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[27px]" href="rates.html">Exchange rates<span class="font-manrope text-[12px] text-on-deep-muted">02</span></a>
+    <a class="flex justify-between items-center p-[9px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[27px]" href="../services.html">Services<span class="font-manrope text-[12px] text-on-deep-muted">03</span></a>
+    <a class="flex justify-between items-center p-[9px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[27px]" href="branches.html">Branches<span class="font-manrope text-[12px] text-on-deep-muted">04</span></a>
+    <a class="flex justify-between items-center p-[9px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[27px]" href="../news.html">News<span class="font-manrope text-[12px] text-on-deep-muted">05</span></a>
+    <a class="flex justify-between items-center p-[9px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[27px]" href="../careers.html">Careers<span class="font-manrope text-[12px] text-on-deep-muted">06</span></a>
+    <a class="flex justify-between items-center p-[9px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[27px]" href="../about.html">About us<span class="font-manrope text-[12px] text-on-deep-muted">07</span></a>
+    <a class="flex justify-between items-center p-[9px_0] [border-bottom:1px_solid_rgba(255,255,255,0.1)] text-white no-underline font-fraunces text-[27px]" href="contact.html">Contact<span class="font-manrope text-[12px] text-on-deep-muted">08</span></a>
   </nav>
   <div class="mt-[auto] p-[20px] flex flex-col gap-[14px] relative">
     <div class="flex gap-[8px]">

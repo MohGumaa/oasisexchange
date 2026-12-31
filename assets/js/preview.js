@@ -15,8 +15,8 @@
     bar.appendChild(a);
   };
   link('All designs', m[1] + 'index.html');
-  link('Blue', m[1] + m[2] + '-blue/' + m[4], m[3] === 'blue');
-  link('Green', m[1] + m[2] + '-green/' + m[4], m[3] === 'green');
+  link('Blue', m[1] + m[2] + '-blue/' + m[4] + location.search, m[3] === 'blue');
+  link('Green', m[1] + m[2] + '-green/' + m[4] + location.search, m[3] === 'green');
   if (phone) document.body.style.paddingBottom = '96px';
   document.body.appendChild(bar);
 })();

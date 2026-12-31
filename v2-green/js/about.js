@@ -45,7 +45,7 @@ Oasis.define('V2About', `
 <section class="bg-deep text-white mt-[128px]">
   <div class="max-w-[1280px] mx-auto my-0 p-[112px_32px] flex flex-wrap gap-[64px] items-center">
     <div class="flex-[0_1_380px] relative">
-      <img class="block w-full [aspect-ratio:4_/_5] object-cover [object-position:center_top] rounded-[30px] bg-[#1D3A2A]" src="../assets/img/avatar.jpg" alt="[Owner name], Founder and Chairman">
+      <img class="block w-full [aspect-ratio:4_/_5] object-cover [object-position:center_top] rounded-[30px] bg-[#1D3A2A]" src="../assets/img/team-1.jpg" alt="[Owner name], Founder and Chairman">
       <span class="absolute [inset:-14px_14px_14px_-14px] [border:1px_solid_rgba(200,168,102,0.5)] rounded-[34px] pointer-events-none" aria-hidden="true"></span>
     </div>
     <div class="flex-[1_1_480px] flex flex-col gap-[28px]">
@@ -125,10 +125,10 @@ Oasis.define('V2About', `
         { n: 'III', t: 'Simplicity', d: 'Clear steps, friendly staff and fast service — sending money should never feel complicated.' }
       ],
       team: [
-        { name: '[Owner name]', role: 'Founder & Chairman', img: '../assets/img/avatar.jpg' },
-        { name: '[Name]', role: 'General Manager', img: '../assets/img/avatar.jpg' },
-        { name: '[Name]', role: 'Head of Compliance (MLRO)', img: '../assets/img/avatar.jpg' },
-        { name: '[Name]', role: 'Head of Operations & Treasury', img: '../assets/img/avatar.jpg' }
+        { name: '[Owner name]', role: 'Founder & Chairman', img: '../assets/img/team-1.jpg' },
+        { name: '[Name]', role: 'General Manager', img: '../assets/img/team-2.jpg' },
+        { name: '[Name]', role: 'Head of Compliance (MLRO)', img: '../assets/img/team-3.jpg' },
+        { name: '[Name]', role: 'Head of Operations & Treasury', img: '../assets/img/team-4.jpg' }
       ],
       branches: [
         { name: 'Baniyas Branch', city: 'Abu Dhabi', img: '../assets/img/store-green.jpg', phone: '+971 2 585 8444', about: '[Short description of the Baniyas branch — the community it serves and the services offered.]' },

@@ -29,6 +29,7 @@ git push -u origin main
 | `v3-blue`, `v3-green` | Version 3, light and clear |
 | `v4-blue`, `v4-green` | Version 4, modern. `ar.html` is the Arabic home page |
 | `assets/` | Shared photos, flags and scripts |
+| `assets/js/content.js` | Services, news posts and job openings, shared by all eight designs |
 
 Each design folder has the pages, `css/tailwind.css` (source), `css/style.css` (compiled) and `js/` (page templates and sample data).
 
@@ -42,12 +43,16 @@ Each design folder has the pages, `css/tailwind.css` (source), `css/style.css` (
   ```
 
 - **Text and sample rates:** each page is stored twice: as finished HTML in `page.html`, and as the template in `js/page.js` that runs the calculator and tabs. Change both, because the template redraws the page when it loads.
+- **Services, news and jobs:** edit `assets/js/content.js` once. The finished HTML of `services`, `news`, `article` and `careers` holds a copy that shows until the script loads, so update that too before launch. `article.html?post=...` shows any post by its `slug`.
 - **Colour switcher:** the small bar on each page comes from `assets/js/preview.js`. Remove that line from a page to hide it.
 
 ## Before launch
 
 - Rates are samples. The live site needs the rates feed and the margins set by Oasis.
-- Photos are AI-made. Replace them with photos of the real branches.
+- Branch photos are AI-made. Replace them with photos of the real branches.
+- `team-1.jpg` to `team-4.jpg` are Unsplash stock portraits, not Oasis staff. Replace them with real photos.
+- News posts and job openings are examples. Oasis must confirm the extra services listed under the three main ones.
+- The date and time in the header are live (UAE time). They do not show when the rates last changed: connect that to the rates feed.
 - Fill in the details in [brackets] and confirm the Downtown Dubai hours and phone number.
 - The legal pages are drafts and need a lawyer's approval.
 - Forms do not send anything yet.

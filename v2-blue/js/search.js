@@ -60,6 +60,9 @@ Oasis.define('V2Search', `
       { kind: 'pages', type: 'Rate', title: 'Indian Rupee (INR) — today’s rate', ex: 'Cash buy, cash sell and transfer rates for INR.', href: 'rates.html', tags: 'india inr rate rupee' },
       { kind: 'pages', type: 'Service', title: 'Send money to India from the UAE', ex: 'Instant transfers with cash pick-up or bank deposit across India.', href: 'index.html', tags: 'india send transfer remittance' },
       { kind: 'pages', type: 'FAQ', title: 'What verification do I need to send money?', ex: 'A valid Emirates ID or passport keeps every transfer to India and beyond secure.', href: 'index.html', tags: 'india verification id transfer send' },
+      { kind: 'pages', type: 'Page', title: 'Services', ex: 'Cash pick-up, bank transfers and currency exchange.', href: 'services.html', tags: 'services send money transfer remittance currency exchange' },
+      { kind: 'pages', type: 'Page', title: 'News and guides', ex: 'Branch updates and advice on sending money.', href: 'news.html', tags: 'news guides tips safety scams blog' },
+      { kind: 'pages', type: 'Page', title: 'Careers', ex: 'Open jobs at our branches and head office.', href: 'careers.html', tags: 'careers jobs work vacancies apply cv' },
       { kind: 'branches', type: 'Branch', title: 'Baniyas Branch, Abu Dhabi', ex: 'Send to India and 12+ destinations. Open Sat–Thu 8:30 AM – 10:30 PM.', href: 'branches.html', tags: 'india abu dhabi baniyas branch transfer' },
       { kind: 'branches', type: 'Branch', title: 'Al Ain Branch', ex: 'Walk-in transfers and currency exchange. Open Sat–Thu 9:00 AM – 10:30 PM.', href: 'branches.html', tags: 'india al ain branch transfer' },
       { kind: 'branches', type: 'Branch', title: 'Downtown Dubai Branch', ex: 'Transfers and currency exchange in the heart of Dubai. Open Sat–Thu 9:00 AM – 10:30 PM.', href: 'branches.html', tags: 'india dubai downtown branch transfer' }
