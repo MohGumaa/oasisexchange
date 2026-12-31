@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="css/style.css">
-<script>if (innerWidth < 640) location.replace('mobile/index.html')</script>
+<script>if (innerWidth < 640) location.replace('mobile/index.html' + location.search)</script>
 </head>
 <body class="m-0">
 <div id="app"><div class="font-manrope text-ink bg-page min-h-screen">
@@ -617,6 +617,7 @@ We acknowledge within 2 business days and aim to respond within 6 business days 
 <script src="js/parts.js"></script>
 <script src="js/index.js"></script>
 <script>Oasis.start('V2Home', document.getElementById('app'))</script>
+<script src="../assets/js/announce.js" data-design="v2" data-colour="green"></script>
 <script src="../assets/js/preview.js"></script>
 </body>
 </html>

@@ -30,6 +30,7 @@ section{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:0}
 .open{min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600}.blue .open{background:var(--blue)}.green .open{background:var(--green)}
 details{padding:0 22px 14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;color:var(--muted)}summary::before{content:'+';width:20px;font-size:20px}details[open] summary::before{content:'\2212'}summary::-webkit-details-marker{display:none}
 ul{list-style:none;margin:0;padding:4px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 16px}li a{min-height:42px;display:inline-flex;align-items:center}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}.note{padding:22px}.note p{margin:6px 0 14px;color:var(--muted)}.note div{display:flex;flex-wrap:wrap;gap:8px}.note a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:500}.note a:hover{border-color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:40px 0 64px;color:var(--muted)}footer p{margin:0 0 8px;max-width:46em}
 @media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{margin-bottom:36px}section{padding:40px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
@@ -43,6 +44,14 @@ footer{border-top:1px solid var(--line);padding:40px 0 64px;color:var(--muted)}f
   <nav class="jump" aria-label="Designs"><a href="#v4"><strong>Version 4</strong> Modern</a><a href="#v3"><strong>Version 3</strong> Light and clear</a><a href="#v2"><strong>Version 2</strong> Premium</a><a href="#v1"><strong>Version 1</strong> Friendly</a></nav>
 </header>
 <main class="wrap">
+    <section id="popup">
+      <div class="about"><h2>New: announcement pop-up</h2><p>A message that opens on the home page, in the style of each design. Choose a version to see it. Close the message, then use the bar at the bottom to compare blue and green.</p></div>
+      <div class="notes">
+        <article class="card note"><h3>Happy New Year</h3><p>A greeting for holidays and special days.</p><div><a href="v4-blue/index.html?notice=new-year">Version 4</a><a href="v3-blue/index.html?notice=new-year">Version 3</a><a href="v2-blue/index.html?notice=new-year">Version 2</a><a href="v1-blue/index.html?notice=new-year">Version 1</a><a href="v4-blue/ar.html?notice=new-year">Arabic</a></div></article>
+        <article class="card note"><h3>Rule update</h3><p>A new rule, with the steps customers need to follow.</p><div><a href="v4-blue/index.html?notice=id-rules">Version 4</a><a href="v3-blue/index.html?notice=id-rules">Version 3</a><a href="v2-blue/index.html?notice=id-rules">Version 2</a><a href="v1-blue/index.html?notice=id-rules">Version 1</a></div></article>
+        <article class="card note"><h3>Branch news</h3><p>A short message with a photo and one button.</p><div><a href="v4-blue/index.html?notice=downtown-dubai">Version 4</a><a href="v3-blue/index.html?notice=downtown-dubai">Version 3</a><a href="v2-blue/index.html?notice=downtown-dubai">Version 2</a><a href="v1-blue/index.html?notice=downtown-dubai">Version 1</a></div></article>
+      </div>
+    </section>
     <section id="v4">
       <div class="about"><h2>Version 4: modern</h2><p>A wide calculator across the top, a map of the countries you can send to, and a branch finder with photos. Newest design. Includes an Arabic home page.</p></div>
       <div class="pair">
@@ -105,7 +114,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 64px;color:var(--muted)}f
     </section>
 </main>
 <footer><div class="wrap">
-  <p>These are design previews. Exchange rates are samples, and branch photos are AI-made pictures to be replaced with your own. Team photos are stock portraits, and the news posts and job openings are examples.</p>
+  <p>These are design previews. Exchange rates are samples, and branch photos are AI-made pictures to be replaced with your own. Team photos are stock portraits, and the news posts, job openings and announcements are examples.</p>
   <p>Details in [brackets] are waiting for your information. The Downtown Dubai hours and phone number still need to be confirmed.</p>
 </div></footer>
 </body>

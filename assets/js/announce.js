@@ -1,0 +1,79 @@
+/* Announcement pop-up, shared by all eight designs. Edit the list here once.
+   The first announcement whose dates include today is shown, once per visit,
+   so keep messages with an end date above ones without.
+     from, to  first and last day it shows (UAE time). Leave one out for no limit.
+     art       large text for the picture area, or use img for a photo from assets/img (* becomes the colour)
+     ar        Arabic text for the Arabic home page
+   To see one at any time, add ?notice=its-slug to a home page address. */
+(function () {
+  'use strict';
+  const ANNOUNCEMENTS = [
+    { slug: 'new-year', from: '2026-12-31', to: '2027-01-07', art: '2027',
+      tag: 'Season’s greetings', title: 'Happy New Year from Oasis Exchange',
+      text: 'Thank you for trusting us with your money in 2026. We wish you and your family health, happiness and success in 2027.',
+      cta: 'See today’s rates', href: 'rates.html',
+      ar: { tag: 'تهنئة', title: 'كل عام وأنتم بخير من الواحة للصرافة', text: 'شكراً لثقتكم بنا خلال عام 2026. نتمنى لكم ولعائلاتكم الصحة والسعادة والنجاح في عام 2027.', cta: 'أسعار اليوم' } },
+    { slug: 'downtown-dubai', from: '2027-02-01', to: '2027-02-28', img: 'store-*',
+      tag: 'Branch news', title: 'Visit us in Downtown Dubai',
+      text: 'Send money abroad or exchange currency at our Downtown Dubai branch. Message us first if you need a large amount.',
+      cta: 'Find the branch', href: 'branches.html',
+      ar: { tag: 'أخبار الفروع', title: 'زورونا في وسط مدينة دبي', text: 'حوّل الأموال أو استبدل العملات في فرعنا بوسط مدينة دبي. راسلنا أولاً إذا كنت تحتاج إلى مبلغ كبير.', cta: 'موقع الفرع' } },
+    { slug: 'id-rules', from: '2027-01-01', img: 'reception',
+      tag: 'Rule update', title: 'Bring your original ID for every transfer',
+      text: 'From [date], please have these three things ready at the counter.',
+      points: [['Your original ID', 'Emirates ID or passport. We cannot accept a photo or a copy.'], ['An ID that is still valid', 'Check the expiry date before you visit.'], ['Their full details', 'Name as shown on their ID, phone number, and IBAN for a bank transfer.']],
+      cta: 'Read the checklist', href: 'article.html?post=branch-checklist',
+      ar: { tag: 'تحديث القواعد', title: 'أحضر هويتك الأصلية عند كل تحويل', text: 'ابتداءً من [التاريخ]، يرجى تجهيز ما يلي قبل زيارة الفرع.', points: [['هويتك الأصلية', 'الهوية الإماراتية أو جواز السفر. لا نقبل الصور أو النسخ.'], ['هوية سارية المفعول', 'تحقق من تاريخ الانتهاء قبل زيارتك.'], ['بيانات المستلم كاملة', 'الاسم كما في الهوية ورقم الهاتف، ورقم الآيبان للتحويل البنكي.']], cta: 'اقرأ القائمة' } }
+  ];
+
+  const { design, colour } = document.currentScript.dataset;
+  const assets = new URL('../', document.currentScript.src).href;
+  const asked = new URLSearchParams(location.search).get('notice');
+  const today = new Date(Date.now() + 4 * 36e5).toISOString().slice(0, 10); // UAE is UTC+4 all year
+  const preview = ANNOUNCEMENTS.find((a) => a.slug === asked);
+  const found = preview || ANNOUNCEMENTS.find((a) => (!a.from || a.from <= today) && (!a.to || today <= a.to));
+  if (!found) return;
+
+  const key = 'oasis-notice-' + design + '-' + colour + '-' + found.slug;
+  const seen = () => { try { return sessionStorage.getItem(key); } catch (_) { return null; } };
+  const remember = () => { try { sessionStorage.setItem(key, '1'); } catch (_) {} };
+  if (!preview && seen()) return;
+
+  const arabic = document.documentElement.lang === 'ar';
+  const a = arabic ? { ...found, ...found.ar } : found;
+  // The version 2 phone design has only some of the pages. The rest are one folder up.
+  const phone = /\/mobile\//.test(location.pathname) && !/^(index|rates|branches|contact)\.html/.test(a.href);
+
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = assets + 'css/announce.css';
+
+  const box = document.createElement('dialog');
+  box.className = 'ann ann-' + design;
+  box.setAttribute('aria-labelledby', 'ann-title');
+  box.tabIndex = -1;
+  box.innerHTML =
+    '<button type="button" class="ann-x" data-close aria-label="' + (arabic ? 'إغلاق' : 'Close') + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>' +
+    '<div class="ann-in">' +
+      (a.art
+        ? '<div class="ann-art" aria-hidden="true"><svg viewBox="0 8 400 176" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round">' + burst(44, 62, 34) + burst(316, 32, 18) + burst(354, 142, 36) + burst(84, 160, 20) + '<text x="200" y="97" text-anchor="middle" dominant-baseline="central">' + a.art + '</text></svg></div>'
+        : '<div class="ann-art"><img alt="" src="' + assets + 'img/' + a.img.replace('*', colour) + '.jpg"></div>') +
+      '<div class="ann-body"><p class="ann-tag">' + a.tag + '</p><h2 id="ann-title">' + a.title + '</h2><p class="ann-text">' + a.text + '</p>' +
+      (a.points ? '<ol>' + a.points.map((p) => '<li><strong>' + p[0] + '</strong>' + p[1] + '</li>').join('') + '</ol>' : '') +
+      '<div class="ann-go"><a href="' + (phone ? '../' : '') + a.href + '">' + a.cta + '</a><button type="button" data-close>' + (arabic ? 'إغلاق' : 'Close') + '</button></div></div>' +
+    '</div>';
+
+  function burst(x, y, r) {
+    let d = '';
+    for (let i = 0; i < 12; i++) {
+      const t = i * Math.PI / 6, c = Math.cos(t), s = Math.sin(t), far = i % 2 ? r * 0.72 : r;
+      d += 'M' + (x + c * r * 0.36).toFixed(1) + ' ' + (y + s * r * 0.36).toFixed(1) + 'L' + (x + c * far).toFixed(1) + ' ' + (y + s * far).toFixed(1);
+    }
+    return '<path d="' + d + '"/>';
+  }
+
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('[data-close]')) box.close(); });
+  box.addEventListener('close', () => box.remove());
+  css.onload = () => setTimeout(() => { document.body.appendChild(box); box.showModal(); box.focus(); remember(); }, 500);
+  document.head.appendChild(css);
+})();
