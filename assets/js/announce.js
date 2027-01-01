@@ -4,10 +4,28 @@
      from, to  first and last day it shows (UAE time). Leave one out for no limit.
      art       large text for the picture area, or use img for a photo from assets/img (* becomes the colour)
      ar        Arabic text for the Arabic home page
+     kind      'notice' (dates and a list of hours) or 'official' (Central Bank update).
+               Each has its own layout in every design. Leave it out for the standard pop-up.
+     draft     true = never shown to visitors, only through its ?notice= link. Delete it once the text is confirmed.
    To see one at any time, add ?notice=its-slug to a home page address. */
 (function () {
   'use strict';
   const ANNOUNCEMENTS = [
+    { slug: 'holiday-hours', kind: 'notice', draft: true, from: '2027-11-25', to: '2027-12-03',
+      days: [['2', 'December'], ['3', 'December']],
+      tag: 'Notice', title: 'Our hours change for National Day',
+      text: 'All branches open for shorter hours on 2 and 3 December. Normal hours return on 4 December.',
+      rows: [['Baniyas', '10:00 AM to 8:00 PM'], ['Al Ain', '10:00 AM to 8:00 PM'], ['Downtown Dubai', '12:00 PM to 9:00 PM']],
+      cta: 'Find a branch', href: 'branches.html',
+      ar: { days: [['2', 'ديسمبر'], ['3', 'ديسمبر']], tag: 'تنويه', title: 'تغيير ساعات العمل في عيد الاتحاد', text: 'تعمل جميع الفروع لساعات أقصر يومي 2 و3 ديسمبر، وتعود الساعات المعتادة يوم 4 ديسمبر.', rows: [['بني ياس', 'من 10:00 صباحاً إلى 8:00 مساءً'], ['العين', 'من 10:00 صباحاً إلى 8:00 مساءً'], ['وسط مدينة دبي', 'من 12:00 ظهراً إلى 9:00 مساءً']], cta: 'ابحث عن فرع' } },
+    { slug: 'central-bank', kind: 'official', draft: true,
+      tag: 'Central Bank of the UAE update', title: 'Keep your transfers and ID off WhatsApp',
+      text: 'Under a Central Bank notice, exchange houses and banks can no longer handle these on WhatsApp or other chat apps:',
+      points: [['ID and documents', 'Photos or copies of your papers.'], ['Transfers', 'Starting or confirming a payment.'], ['Passwords and codes', 'Including one-time codes.']],
+      note: 'Visit a branch or call us instead.',
+      facts: [['Issued by', 'Central Bank of the UAE'], ['Notice date', '17 April 2026'], ['Reference', 'CBUAE/MCS/2026/2058']],
+      cta: 'Find a branch', href: 'branches.html',
+      ar: { tag: 'تحديث من مصرف الإمارات المركزي', title: 'لا ترسل هويتك أو طلبات التحويل عبر واتساب', text: 'بموجب إشعار من المصرف المركزي، لم يعد بإمكان شركات الصرافة والبنوك التعامل مع ما يلي عبر واتساب أو تطبيقات المحادثة الأخرى:', points: [['الهوية والمستندات', 'صور أو نسخ من أوراقك.'], ['التحويلات', 'طلب عملية دفع أو تأكيدها.'], ['كلمات المرور والرموز', 'ومنها رموز التحقق لمرة واحدة.']], note: 'تفضل بزيارة أحد فروعنا أو اتصل بنا.', facts: [['الجهة', 'مصرف الإمارات المركزي'], ['تاريخ الإشعار', '17 أبريل 2026'], ['المرجع', '<bdi>CBUAE/MCS/2026/2058</bdi>']], cta: 'ابحث عن فرع' } },
     { slug: 'new-year', from: '2026-12-31', to: '2027-01-07', art: '2027',
       tag: 'Season’s greetings', title: 'Happy New Year from Oasis Exchange',
       text: 'Thank you for trusting us with your money in 2026. We wish you and your family health, happiness and success in 2027.',
@@ -31,7 +49,7 @@
   const asked = new URLSearchParams(location.search).get('notice');
   const today = new Date(Date.now() + 4 * 36e5).toISOString().slice(0, 10); // UAE is UTC+4 all year
   const preview = ANNOUNCEMENTS.find((a) => a.slug === asked);
-  const found = preview || ANNOUNCEMENTS.find((a) => (!a.from || a.from <= today) && (!a.to || today <= a.to));
+  const found = preview || ANNOUNCEMENTS.find((a) => !a.draft && (!a.from || a.from <= today) && (!a.to || today <= a.to));
   if (!found) return;
 
   const key = 'oasis-notice-' + design + '-' + colour + '-' + found.slug;
@@ -49,19 +67,31 @@
   css.href = assets + 'css/announce.css';
 
   const box = document.createElement('dialog');
-  box.className = 'ann ann-' + design;
+  box.className = 'ann ann-' + design + (a.kind ? ' ann-' + a.kind : '');
   box.setAttribute('aria-labelledby', 'ann-title');
   box.tabIndex = -1;
   box.innerHTML =
     '<button type="button" class="ann-x" data-close aria-label="' + (arabic ? 'إغلاق' : 'Close') + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>' +
     '<div class="ann-in">' +
-      (a.art
-        ? '<div class="ann-art" aria-hidden="true"><svg viewBox="0 8 400 176" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round">' + burst(44, 62, 34) + burst(316, 32, 18) + burst(354, 142, 36) + burst(84, 160, 20) + '<text x="200" y="97" text-anchor="middle" dominant-baseline="central">' + a.art + '</text></svg></div>'
-        : '<div class="ann-art"><img alt="" src="' + assets + 'img/' + a.img.replace('*', colour) + '.jpg"></div>') +
+      picture() +
       '<div class="ann-body"><p class="ann-tag">' + a.tag + '</p><h2 id="ann-title">' + a.title + '</h2><p class="ann-text">' + a.text + '</p>' +
       (a.points ? '<ol>' + a.points.map((p) => '<li><strong>' + p[0] + '</strong>' + p[1] + '</li>').join('') + '</ol>' : '') +
+      (a.rows ? pairs('ann-rows', a.rows) : '') +
+      (a.note ? '<p class="ann-note">' + a.note + '</p>' : '') +
       '<div class="ann-go"><a href="' + (phone ? '../' : '') + a.href + '">' + a.cta + '</a><button type="button" data-close>' + (arabic ? 'إغلاق' : 'Close') + '</button></div></div>' +
     '</div>';
+
+  function pairs(name, list) {
+    return '<dl class="' + name + '">' + list.map((p) => '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>').join('') + '</dl>';
+  }
+
+  function picture() {
+    if (a.kind === 'notice') return '<div class="ann-art ann-days" aria-hidden="true">' + a.days.map((d) => '<span><b>' + d[0] + '</b>' + d[1] + '</span>').join('') + '</div>';
+    // A plain bank building, not the Central Bank's own logo
+    if (a.kind === 'official') return '<div class="ann-art ann-source"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4.500 18h15M4 10h16M12 3l9 5v2H3V8zM6 10v8M10 10v8M14 10v8M18 10v8"/></svg>' + pairs('ann-facts', a.facts) + '</div>';
+    if (a.art) return '<div class="ann-art" aria-hidden="true"><svg viewBox="0 8 400 176" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round">' + burst(44, 62, 34) + burst(316, 32, 18) + burst(354, 142, 36) + burst(84, 160, 20) + '<text x="200" y="97" text-anchor="middle" dominant-baseline="central">' + a.art + '</text></svg></div>';
+    return '<div class="ann-art"><img alt="" src="' + assets + 'img/' + a.img.replace('*', colour) + '.jpg"></div>';
+  }
 
   function burst(x, y, r) {
     let d = '';

@@ -44,7 +44,7 @@ Each design folder has the pages, `css/tailwind.css` (source), `css/style.css` (
 
 - **Text and sample rates:** each page is stored twice: as finished HTML in `page.html`, and as the template in `js/page.js` that runs the calculator and tabs. Change both, because the template redraws the page when it loads.
 - **Services, news and jobs:** edit `assets/js/content.js` once. The finished HTML of `services`, `news`, `article` and `careers` holds a copy that shows until the script loads, so update that too before launch. `article.html?post=...` shows any post by its `slug`.
-- **Announcement pop-up:** edit the list at the top of `assets/js/announce.js`: text, picture, button, and the first and last day it shows. It opens on the home pages once per visit. To preview one at any time, add its `slug` to the address, for example `v4-blue/index.html?notice=new-year`. Its styles are in `assets/css/announce.css`.
+- **Announcement pop-up:** edit the list at the top of `assets/js/announce.js`: text, picture, button, and the first and last day it shows. It opens on the home pages once per visit. To preview one at any time, add its `slug` to the address, for example `v4-blue/index.html?notice=new-year`. Its styles are in `assets/css/announce.css`. `holiday-hours` and `central-bank` are marked `draft: true`, so they open only from their preview links; delete `draft` to put one live.
 - **Colour switcher:** the small bar on each page comes from `assets/js/preview.js`. Remove that line from a page to hide it.
 
 ## Before launch
@@ -54,6 +54,8 @@ Each design folder has the pages, `css/tailwind.css` (source), `css/style.css` (
 - `team-1.jpg` to `team-4.jpg` are Unsplash stock portraits, not Oasis staff. Replace them with real photos.
 - News posts and job openings are examples. Oasis must confirm the extra services listed under the three main ones.
 - The announcements are examples. Oasis must confirm the ID rule and its [date] before it is shown.
+- Holiday hours in the notice pop-up are samples. Check the Central Bank pop-up against the original notice (CBUAE/MCS/2026/2058, 17 April 2026): its text comes from press reports.
+- The site invites customers to use WhatsApp for rates, large amounts and complaints. Oasis compliance must check this against the same notice.
 - The date and time in the header are live (UAE time). They do not show when the rates last changed: connect that to the rates feed.
 - Fill in the details in [brackets] and confirm the Downtown Dubai hours and phone number.
 - The legal pages are drafts and need a lawyer's approval.

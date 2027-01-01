@@ -65,10 +65,132 @@ html:has(.ann[open]){overflow:hidden}
 .ann-v4 .ann-text{margin-top:20px}
 .ann-v4 li::before{border-radius:9px}
 [dir=rtl] .ann-v4{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;--head:'Readex Pro','IBM Plex Sans Arabic',sans-serif}
-[dir=rtl] .ann-art path{transform:scaleX(-1);transform-origin:200px 0}
+[dir=rtl] .ann-art:not(.ann-source) path{transform:scaleX(-1);transform-origin:200px 0}
 [dir=rtl] .ann h2{letter-spacing:0;line-height:1.35}
 
 @media(max-width:480px){.ann-art{height:140px}.ann-v4 .ann-art{height:130px}.ann-body{padding:20px 20px 22px}.ann-v4 .ann-tag,.ann-v4 h2{margin:0 -20px;padding-inline:20px}.ann h2{font-size:24px}.ann-v3 h2{font-size:31px}.ann-v2 h2{font-size:28px}}
 @media(max-height:700px){.ann-art,.ann-v4 .ann-art{height:120px}}
+
 @keyframes ann-in{from{opacity:0;transform:translateY(14px)}}
-@media(prefers-reduced-motion:reduce){.ann[open]{animation:none}}
+/* ---------- Notice: dates and hours. A different layout in each design ---------- */
+.ann dl,.ann dd{margin:0}
+.ann.ann-notice .ann-art,.ann.ann-official .ann-art{height:auto}
+.ann-rows{margin-top:18px!important}
+.ann-rows div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-top:1px solid var(--rule);font-size:16px}
+.ann-rows dt{font-weight:600;color:var(--title)}
+.ann-rows dd{font-variant-numeric:tabular-nums}
+.ann-days{display:flex;justify-content:center;gap:16px}
+.ann-days span{display:grid;justify-items:center;font-size:15px;font-weight:600}
+.ann-days b{font:var(--weight,800) 64px/1 var(--head);font-variant-numeric:lining-nums;letter-spacing:-.03em}
+
+/* Version 1: two calendar pages */
+.ann-v1.ann-notice .ann-art{padding:34px 20px 30px;background:var(--color-brand-soft)}
+.ann-v1 .ann-days span{width:124px;padding:0 0 12px;border-radius:20px;overflow:hidden;background:#fff;color:var(--color-body);box-shadow:0 10px 24px rgba(11,29,70,.14);transform:rotate(-4deg)}
+.ann-v1 .ann-days span+span{transform:rotate(4deg)}
+.ann-v1 .ann-days span::before{content:'';width:100%;height:22px;margin-bottom:12px;background:var(--color-brand)}
+.ann-v1 .ann-days b{color:var(--color-deep)}
+.ann-v1 .ann-rows{display:grid;gap:8px}
+.ann-v1 .ann-rows div{padding:12px 16px;border:0;border-radius:14px;background:var(--color-page)}
+
+/* Version 2: a formal card inside a gold frame */
+.ann-v2.ann-notice{width:min(580px,calc(100vw - 32px));text-align:center}
+.ann-v2.ann-notice .ann-in{display:block;margin:14px;border:1px solid #C8A866;border-radius:14px}
+.ann-v2.ann-notice .ann-art{min-height:0;padding:42px 20px 0;background:none;color:#E6CF9C}
+.ann-v2 .ann-days{gap:0}
+.ann-v2 .ann-days span{padding:0 30px}
+.ann-v2 .ann-days span+span{border-inline-start:1px solid rgba(200,168,102,.5)}
+.ann-v2 .ann-days b{font-size:84px}
+.ann-v2.ann-notice .ann-body{padding:26px 32px 32px}
+.ann-v2 .ann-rows{text-align:start}
+.ann-v2.ann-notice .ann-x{top:26px;inset-inline-end:26px}
+
+/* Version 3: a panel that slides in from the side */
+.ann-v3.ann-notice{width:min(440px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;margin-inline-start:auto;border-radius:0;animation-name:ann-side}
+.ann-v3.ann-notice .ann-in{display:flex;flex-direction:column}
+.ann-v3.ann-notice .ann-art{flex:none;margin:0;padding:84px 36px 0;border-radius:0;background:none;justify-content:flex-start;gap:28px;color:var(--color-muted)}
+.ann-v3 .ann-days span{justify-items:start}
+.ann-v3 .ann-days b{font-size:112px;line-height:.8;margin-bottom:12px;color:var(--color-brand)}
+.ann-v3.ann-notice .ann-body{flex:1;display:flex;flex-direction:column;padding:32px 36px 36px;text-align:start}
+.ann-v3.ann-notice .ann-go{margin-top:auto;padding-top:28px}
+.ann-v3.ann-notice .ann-x{background:var(--color-page);box-shadow:none}
+
+/* Version 4: a wide bar along the bottom */
+.ann-v4.ann-notice{width:min(1240px,calc(100vw - 32px));max-width:none;margin:auto auto 16px}
+.ann-v4.ann-notice .ann-art{padding:28px 32px;background:var(--color-brand);color:#fff;align-items:center;gap:28px}
+.ann-v4 .ann-days b{margin-bottom:6px}
+.ann-v4.ann-notice .ann-body{padding-top:26px}
+.ann-v4.ann-notice .ann-tag,.ann-v4.ann-notice h2{margin:0;padding:0;background:none;color:var(--title)}
+.ann-v4.ann-notice .ann-tag{margin-bottom:8px;color:var(--main)}
+.ann-v4.ann-notice .ann-text{margin-top:10px}
+@media(min-width:960px){
+.ann-v4.ann-notice .ann-in{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.ann-v4.ann-notice .ann-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:48px;padding:32px 80px 32px 36px}
+[dir=rtl] .ann-v4.ann-notice .ann-body{padding:32px 36px 32px 80px}
+.ann-v4.ann-notice .ann-body>*{grid-column:1}
+.ann-v4.ann-notice .ann-rows{grid-column:2;grid-row:1/-1;margin:0!important;align-self:center}
+.ann-v4.ann-notice .ann-rows div:first-child{border-top:0}
+}
+
+/* ---------- Official: Central Bank update. A different layout in each design ---------- */
+.ann-official li::before{content:'';background:#FBE9E7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B3261E' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/14px no-repeat}
+.ann-note{margin:16px 0 0;font-weight:600;color:var(--title)}
+.ann-official .ann-art svg{position:static;flex:none;width:56px;height:56px}
+.ann-facts dt{font-size:14px}
+.ann-facts dd{font-weight:600;overflow-wrap:anywhere}
+
+/* Version 1: bank badge on top, facts as a strip */
+.ann-v1.ann-official{width:min(560px,calc(100vw - 32px))}
+.ann-v1 .ann-source{padding:28px 28px 22px;background:var(--color-brand);color:#fff}
+.ann-v1.ann-official .ann-art svg{padding:11px;width:58px;height:58px;border-radius:18px;background:#fff;color:var(--color-brand)}
+.ann-v1 .ann-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px}
+.ann-v1 .ann-facts dd{font-size:15px}
+.ann-v1 .ann-note{padding:14px 16px;border-radius:16px;background:var(--color-brand-soft);color:var(--color-brand-ink)}
+
+/* Version 2: a letter on cream paper */
+.ann-v2.ann-official{--card:#FBF7EC;--title:var(--color-deep);--text:#45443E;--rule:#DDD2B6;--main:var(--color-deep);--on-main:#fff;--r:10px;width:min(660px,calc(100vw - 32px));border-top:6px solid #C8A866}
+.ann-v2.ann-official .ann-in{display:block}
+.ann-v2 .ann-source{display:flex;align-items:center;gap:20px;min-height:0;margin:0 44px;padding:34px 20px 22px 0;border-bottom:1px solid #C8A866;background:none;color:#7A5F22}
+[dir=rtl] .ann-v2 .ann-source{padding:34px 0 22px 20px}
+.ann-v2 .ann-facts{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--text)}
+.ann-v2 .ann-facts dd{font-size:15px;color:var(--title)}
+.ann-v2.ann-official .ann-body{padding:28px 44px 40px}
+.ann-v2.ann-official .ann-tag{color:#7A5F22}
+.ann-v2 .ann-note{font:500 20px/1.35 var(--head)}
+
+/* Version 3: facts in a side column */
+.ann-v3.ann-official{width:min(840px,calc(100vw - 32px))}
+.ann-v3.ann-official .ann-body{text-align:start}
+.ann-v3 .ann-source{padding:26px 24px;color:var(--color-brand)}
+.ann-v3 .ann-facts{display:grid;gap:14px;margin-top:22px;color:var(--color-body)}
+.ann-v3 .ann-facts dd{font-size:15px;color:var(--color-deep)}
+@media(min-width:760px){.ann-v3.ann-official .ann-in{display:grid;grid-template-columns:250px minmax(0,1fr)}.ann-v3.ann-official .ann-art{margin:12px 0 12px 12px}.ann-v3.ann-official .ann-art svg{width:110px;height:110px;stroke-width:.8}.ann-v3.ann-official .ann-body{padding:36px 36px 32px}.ann-v3.ann-official h2{padding-inline-end:36px}}
+
+/* Version 4: dark card, three tiles, facts along the foot */
+.ann-v4.ann-official{--card:var(--color-deep);--title:#fff;--text:var(--color-on-deep);--rule:rgba(255,255,255,.22);--main:#fff;--on-main:var(--color-deep);width:min(880px,calc(100vw - 32px))}
+.ann-v4.ann-official .ann-in{display:flex;flex-direction:column}
+.ann-v4 .ann-source{order:2;flex:none;display:flex;align-items:center;gap:22px;padding:20px 36px;background:var(--color-brand);color:#fff}
+.ann-v4.ann-official .ann-art svg{width:44px;height:44px}
+.ann-v4 .ann-facts{display:flex;flex-wrap:wrap;gap:8px 36px}
+.ann-v4 .ann-facts dd{font-size:15px}
+.ann-v4.ann-official .ann-body{flex:none;padding:36px 36px 30px}
+.ann-v4.ann-official .ann-tag,.ann-v4.ann-official h2{margin:0;padding:0;background:none}
+.ann-v4.ann-official .ann-tag{margin-bottom:10px;padding-inline-end:48px;color:var(--color-on-deep)}
+.ann-v4.ann-official h2{font-size:34px;padding-inline-end:36px}
+.ann-v4.ann-official .ann-text{margin-top:12px;max-width:60ch}
+.ann-v4.ann-official ol{display:grid;gap:12px}
+.ann-v4.ann-official li{padding:16px;padding-inline-start:58px;border:0;border-radius:16px;background:rgba(255,255,255,.09)}
+.ann-v4.ann-official li::before{inset-inline-start:16px;top:16px}
+@media(min-width:760px){.ann-v4.ann-official ol{grid-template-columns:repeat(3,minmax(0,1fr))}.ann-v4.ann-official li{padding:58px 18px 18px}.ann-v4.ann-official li::before{inset-inline-start:18px;top:18px}.ann-v4.ann-official .ann-go>*{flex:0 0 auto}}
+
+@media(max-width:480px){
+.ann-days b{font-size:52px}.ann-v2 .ann-days b{font-size:64px}.ann-v3 .ann-days b{font-size:88px}
+.ann-v1.ann-notice .ann-art{padding:26px 60px 22px;gap:10px}.ann-v1 .ann-days span{width:100px}
+.ann-v3.ann-notice .ann-art{padding:64px 24px 0}.ann-v3.ann-notice .ann-body{padding:24px}
+.ann-v2.ann-notice .ann-body{padding:20px 20px 24px}
+.ann-v4.ann-notice .ann-art{padding:18px 20px}
+.ann-v1 .ann-source{padding:16px 20px}.ann-v1.ann-official .ann-art svg{display:none}.ann-v1 .ann-facts{margin:0;padding-inline-end:44px}.ann-v3 .ann-source{padding:16px}.ann-v3.ann-official .ann-art svg{display:none}.ann-v3 .ann-facts{margin:0;gap:8px}.ann-v2.ann-official .ann-art svg{width:36px;height:36px}.ann-v2 .ann-facts dd{font-size:14px}
+.ann-v2 .ann-source{margin:0 22px;padding-top:26px;align-items:flex-start;gap:16px}.ann-v2.ann-official .ann-body{padding:22px}
+.ann-v4 .ann-source{padding:18px 20px;align-items:flex-start}.ann-v4.ann-official .ann-body{padding:26px 20px 22px}.ann-v4.ann-official h2{font-size:27px}
+}
+@keyframes ann-side{from{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.ann.ann[open]{animation:none}}
